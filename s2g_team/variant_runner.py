@@ -24,7 +24,7 @@ Switches (see docs/Team_Plan_Detailed.html, section 8 Hossein, step 2):
     Extension B        --reasoner_quant {8bit,4bit} (B2)
     Sensitivity        --max_gap_items K  (paper says K=1, code uses up to 3; TriviaQA 1)
     Logging            --judge_log PATH  --timing_log PATH  --meta_out PATH  (outputs unchanged)
-    Platform           --fp16 (no bf16 on T4)  --t4x2 [--max_mem0 5GiB --max_mem1 11GiB]
+    Platform           --fp16 (no bf16 on T4)  --t4x2 [--max_mem0 6GiB --max_mem1 12GiB]
     Exactness          --plain  (disable Sina's two output-preserving speed-ups; for regression tests)
 """
 
@@ -59,8 +59,8 @@ def build_parser():
     g.add_argument("--meta_out", default=None, help="JSON lines: run metadata (switches, dtype, devices, versions)")
     g.add_argument("--fp16", action="store_true", help="force float16 (T4 GPUs have no native bfloat16)")
     g.add_argument("--t4x2", action="store_true", help="place the reasoner mostly on GPU 1 (judge sits on GPU 0)")
-    g.add_argument("--max_mem0", default="5GiB", help="--t4x2: reasoner weights allowed on GPU 0")
-    g.add_argument("--max_mem1", default="11GiB", help="--t4x2: reasoner weights allowed on GPU 1")
+    g.add_argument("--max_mem0", default="6GiB", help="--t4x2: reasoner weights allowed on GPU 0")
+    g.add_argument("--max_mem1", default="12GiB", help="--t4x2: reasoner weights allowed on GPU 1")
     g.add_argument("--plain", action="store_true", help="no speed-ups: the authors' code path exactly")
     g.add_argument("--runner_help", action="store_true", help="show this help and exit")
     return p
@@ -182,7 +182,15 @@ def apply_patches(s2g, flags, state=None):
                     else:
                         qcfg = BitsAndBytesConfig(load_in_8bit=True)
                     kwargs["quantization_config"] = qcfg
-            return _from_pretrained(*args, **kwargs)
+            model = _from_pretrained(*args, **kwargs)
+            dmap = getattr(model, "hf_device_map", None) or {}
+            spilled = sorted({str(d) for d in dmap.values() if str(d) in ("cpu", "disk")})
+            if flags.t4x2 and spilled:
+                # Weights offloaded to cpu/disk are very slow and crashed generation on Kaggle (illegal memory
+                # access), so refuse to run rather than produce a broken or 10x slower run.
+                raise SystemExit(f"[variant_runner] reasoner did not fit on the GPUs: modules on {spilled} "
+                                 f"with max_memory={kwargs.get('max_memory')}. Raise --max_mem0/--max_mem1.")
+            return model
 
         transformers.AutoModelForCausalLM.from_pretrained = from_pretrained
 
