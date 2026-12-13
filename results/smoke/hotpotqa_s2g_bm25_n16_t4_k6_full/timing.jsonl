@@ -1,0 +1,2 @@
+{"batch": 0, "n_questions": 8, "seconds": 445.136, "sec_per_question": 55.642, "judge_calls": 5, "peak_gib": [12.5, 12.66], "time": "2026-12-12 01:47:48"}
+{"batch": 1, "n_questions": 8, "seconds": 334.711, "sec_per_question": 41.839, "judge_calls": 5, "peak_gib": [12.48, 12.64], "time": "2026-12-12 01:53:23"}

@@ -1,0 +1,20 @@
+{
+  "identical": true,
+  "rows": [
+    53,
+    53
+  ],
+  "rows_that_differ": 0,
+  "seconds_plain": 400,
+  "seconds_default": 367,
+  "flags": [],
+  "platform": [
+    "--fp16",
+    "--t4x2",
+    "--max_mem0",
+    "6GiB",
+    "--max_mem1",
+    "12GiB"
+  ],
+  "commit": "4c0ccdaff79691f0fd625232be4ae463f1e4adf6"
+}
