@@ -24,7 +24,8 @@ Nothing in the authors' folders is edited. Everything of ours lives here.
 | `--reasoner_quant 8bit\|4bit` | Ext B2 | bitsandbytes reasoner |
 | `--judge_log F` `--timing_log F` `--meta_out F` | all runs | JSONL logs; outputs unchanged (tested) |
 | `--fp16` `--t4x2` | Kaggle | float16 (T4 has no bf16); reasoner split over the two T4s |
-| `--plain` | regression | turns off the two output-preserving speed-ups |
+| *(always on)* | all runs | a model call that runs out of GPU memory is retried with memory-saving attention, then with a halved batch; calls that fit are unchanged. Counted as `oom_retries` in `run_meta.jsonl` and `timing.jsonl` |
+| `--plain` | regression | turns off the two output-preserving speed-ups and the out-of-memory retry |
 
 ## Rules
 
