@@ -305,3 +305,72 @@ def test_fp16_flag_disables_bf16():
         assert torch.cuda.is_bf16_supported() is False
     finally:
         torch.cuda.is_bf16_supported = original
+
+
+# --------------------------------------------------------------------------- out-of-memory retry
+class OomModel(FakeModel):
+    """Raises out-of-memory above `max_prompts` prompts, or for the first `fail_first` calls."""
+
+    def __init__(self, max_prompts=99, fail_first=0):
+        self.max_prompts, self.fail_first, self.calls = max_prompts, fail_first, 0
+
+    def generate(self, input_ids, attention_mask=None, **kw):
+        self.calls += 1
+        if self.calls <= self.fail_first or input_ids.shape[0] > self.max_prompts:
+            raise torch.OutOfMemoryError("CUDA out of memory. Tried to allocate 1.73 GiB. GPU 0 has ...")
+        return super().generate(input_ids, attention_mask, **kw)
+
+
+@pytest.fixture
+def saving_used(monkeypatch):
+    import contextlib
+    used = []
+
+    @contextlib.contextmanager
+    def fake():
+        used.append(1)
+        yield
+    monkeypatch.setattr(vr, "_memory_saving_attention", fake)  # the real one needs transformers
+    return used
+
+
+def run_with_models(monkeypatch, tmp_path, data_csv, argv, reasoner=None, judge=None, name="oom"):
+    original = install_world
+
+    def patched(s2g, world):
+        original(s2g, world)
+        s2g.model, s2g.gate_model = reasoner or s2g.model, judge or s2g.gate_model
+    monkeypatch.setitem(globals(), "install_world", patched)
+    try:
+        return run(tmp_path, data_csv, argv, name=name)
+    finally:
+        monkeypatch.setitem(globals(), "install_world", original)
+
+
+def test_oom_retry_gives_the_same_outputs_and_logs(monkeypatch, tmp_path, data_csv, saving_used):
+    log_a, log_b, timing = tmp_path / "a.jsonl", tmp_path / "b.jsonl", tmp_path / "t.jsonl"
+    normal, _, st = run(tmp_path, data_csv, ["--judge_log", str(log_a)], name="normal")
+    assert st["oom_retries"] == 0 and not saving_used
+    ours, _, st = run_with_models(monkeypatch, tmp_path, data_csv,
+                                  ["--judge_log", str(log_b), "--timing_log", str(timing)],
+                                  reasoner=OomModel(max_prompts=1), judge=OomModel(max_prompts=1))
+    pd.testing.assert_frame_equal(normal, ours)
+    assert open(log_a).read() == open(log_b).read()  # every judge text once, in the same order
+    assert st["oom_retries"] > 0 and saving_used
+    assert any("oom_retries" in json.loads(x) for x in open(timing))
+
+
+def test_oom_retry_does_not_split_when_memory_saving_attention_is_enough(monkeypatch, tmp_path, data_csv, saving_used):
+    _, _, st = run_with_models(monkeypatch, tmp_path, data_csv, [], reasoner=OomModel(fail_first=1))
+    assert st["oom_retries"] == 1 and len(saving_used) == 1
+
+
+def test_oom_on_a_single_prompt_is_raised(monkeypatch, tmp_path, data_csv, saving_used):
+    with pytest.raises(torch.OutOfMemoryError):
+        run_with_models(monkeypatch, tmp_path, data_csv, [], reasoner=OomModel(max_prompts=0))
+
+
+def test_plain_has_no_oom_retry(monkeypatch, tmp_path, data_csv, saving_used):
+    with pytest.raises(torch.OutOfMemoryError):
+        run_with_models(monkeypatch, tmp_path, data_csv, ["--plain"], reasoner=OomModel(fail_first=1))
+    assert not saving_used

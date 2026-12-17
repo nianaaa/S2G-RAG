@@ -25,10 +25,12 @@ Switches (see docs/Team_Plan_Detailed.html, section 8 Hossein, step 2):
     Sensitivity        --max_gap_items K  (paper says K=1, code uses up to 3; TriviaQA 1)
     Logging            --judge_log PATH  --timing_log PATH  --meta_out PATH  (outputs unchanged)
     Platform           --fp16 (no bf16 on T4)  --t4x2 [--max_mem0 6GiB --max_mem1 12GiB]
-    Exactness          --plain  (disable Sina's two output-preserving speed-ups; for regression tests)
+    Out of memory      always on: a model call that runs out of GPU memory is retried (see _oom_safe)
+    Exactness          --plain  (disable Sina's two output-preserving speed-ups and the retry; for regression tests)
 """
 
 import argparse
+import contextlib
 import functools
 import gc
 import json
@@ -61,7 +63,7 @@ def build_parser():
     g.add_argument("--t4x2", action="store_true", help="place the reasoner mostly on GPU 1 (judge sits on GPU 0)")
     g.add_argument("--max_mem0", default="6GiB", help="--t4x2: reasoner weights allowed on GPU 0")
     g.add_argument("--max_mem1", default="12GiB", help="--t4x2: reasoner weights allowed on GPU 1")
-    g.add_argument("--plain", action="store_true", help="no speed-ups: the authors' code path exactly")
+    g.add_argument("--plain", action="store_true", help="no speed-ups, no out-of-memory retry: the authors' code path exactly")
     g.add_argument("--runner_help", action="store_true", help="show this help and exit")
     return p
 
@@ -125,6 +127,66 @@ class _RecordingTokenizer:
         return getattr(self._tok, name)
 
 
+# --------------------------------------------------------------------------- out-of-memory retry
+@contextlib.contextmanager
+def _memory_saving_attention():
+    """Make transformers repeat the key/value heads itself instead of passing enable_gqa=True to torch.
+
+    Without padding (one prompt, or prompts of equal length) transformers sends no mask and sets enable_gqa.
+    Only torch's flash kernel supports that, and T4 GPUs do not have it, so torch falls back to its "math"
+    kernel, whose memory grows with the square of the prompt length. A single 3,800-token prompt then needs
+    about 4 GiB extra. With repeated heads torch can use its memory-efficient kernel on a T4.
+    """
+    import transformers.integrations.sdpa_attention as sdpa
+    original = sdpa.use_gqa_in_sdpa
+    sdpa.use_gqa_in_sdpa = lambda *a, **k: False
+    try:
+        yield
+    finally:
+        sdpa.use_gqa_in_sdpa = original
+
+
+def _free_gpu_memory():
+    gc.collect()
+    cuda = _cuda()
+    if cuda:
+        cuda.empty_cache()
+
+
+def _oom_safe(call, n, on_retry):
+    """Run call(indices) for prompts 0..n-1 and return its list of outputs, surviving GPU out-of-memory.
+
+    A call that fits runs exactly as before. Only after an out-of-memory error: retry with memory-saving
+    attention, then keep halving the batch. One prompt that still does not fit raises the error.
+    """
+    import torch
+
+    def attempt(indices):
+        try:
+            return call(indices), None
+        except torch.OutOfMemoryError as e:
+            return None, str(e)  # keep the text only: the traceback would keep GPU tensors alive
+
+    def retry(indices):
+        _free_gpu_memory()
+        out, error = attempt(indices)
+        if error is None:
+            return out
+        if len(indices) == 1:
+            raise torch.OutOfMemoryError(error)
+        half = (len(indices) + 1) // 2
+        on_retry("split", len(indices), error)
+        return retry(indices[:half]) + retry(indices[half:])
+
+    everything = list(range(n))
+    out, error = attempt(everything)
+    if error is None:
+        return out
+    on_retry("memory_saving_attention", n, error)
+    with _memory_saving_attention():
+        return retry(everything)
+
+
 # --------------------------------------------------------------------------- patches
 def apply_patches(s2g, flags, state=None):
     """Replace functions of the imported inference_bm25 module according to `flags`.
@@ -136,6 +198,8 @@ def apply_patches(s2g, flags, state=None):
     state.setdefault("forced_first_retrievals", 0)
     state.setdefault("batch_index", 0)
     state.setdefault("turn_in_batch", 0)
+    state.setdefault("oom_retries", 0)
+    state.setdefault("oom_in_batch", [])
     judge_writer = _JsonlWriter(flags.judge_log)
     timing_writer = _JsonlWriter(flags.timing_log)
 
@@ -234,6 +298,43 @@ def apply_patches(s2g, flags, state=None):
         s2g.build_query_from_missing = lambda question, missing_facts, max_facts=None, dataset_name=None: \
             _build_query(question, missing_facts, max_facts=k, dataset_name=dataset_name)
 
+    # 5b) Retry a reasoner/extractor/judge call that runs out of GPU memory. Nothing changes for calls that fit.
+    if not flags.plain:
+        def note_oom(model_name):
+            def on_retry(action, n_prompts, error):
+                state["oom_retries"] += 1
+                state["oom_in_batch"].append({"model": model_name, "action": action, "n_prompts": n_prompts})
+                print(f"[variant_runner] out of GPU memory in the {model_name} ({n_prompts} prompts) -> {action}: "
+                      f"{error.split(' GPU ')[0]}", flush=True)
+            return on_retry
+
+        _reasoner = s2g.call_reasoner_batch
+        _judge = s2g.call_suff_gate_batch
+
+        def call_reasoner_batch(system_prefixes, task_contents, *args, **kwargs):
+            def call(idx):
+                prefixes = system_prefixes if isinstance(system_prefixes, str) else [system_prefixes[i] for i in idx]
+                return _reasoner(prefixes, [task_contents[i] for i in idx], *args, **kwargs)
+            return _oom_safe(call, len(task_contents), note_oom("reasoner"))
+
+        def call_suff_gate_batch(questions, evidence_contexts, gate_model_obj, gate_tokenizer_obj, *args, **kwargs):
+            raw_texts = {}
+
+            def call(idx):
+                rec = _RecordingTokenizer(gate_tokenizer_obj)
+                verdicts, gaps = _judge([questions[i] for i in idx], [evidence_contexts[i] for i in idx],
+                                        gate_model_obj, rec, *args, **kwargs)
+                raw_texts.update(zip(idx, rec.last_texts or []))
+                return list(zip(verdicts, gaps))
+
+            pairs = _oom_safe(call, len(questions), note_oom("judge"))
+            if isinstance(gate_tokenizer_obj, _RecordingTokenizer):  # the judge log needs the whole batch's texts
+                gate_tokenizer_obj.last_texts = [raw_texts.get(i) for i in range(len(questions))]
+            return [v for v, _ in pairs], [g for _, g in pairs]
+
+        s2g.call_reasoner_batch = call_reasoner_batch
+        s2g.call_suff_gate_batch = call_suff_gate_batch
+
     # 6) Judge switches (+ logging). Order: log the real judge first, then override its decision.
     _gate = s2g.call_suff_gate_batch
 
@@ -295,6 +396,7 @@ def apply_patches(s2g, flags, state=None):
 
     def main_batch(*args, **kwargs):
         state["turn_in_batch"] = 0
+        state["oom_in_batch"] = []
         n = len(kwargs.get("task_contents", args[0] if args else []))
         cuda = _cuda()
         if cuda:
@@ -313,6 +415,7 @@ def apply_patches(s2g, flags, state=None):
                 "batch": state["batch_index"], "n_questions": n, "seconds": round(seconds, 3),
                 "sec_per_question": round(seconds / max(1, n), 3), "judge_calls": state["turn_in_batch"],
                 "peak_gib": peak, "time": time.strftime("%Y-%m-%d %H:%M:%S"),
+                **({"oom_retries": state["oom_in_batch"]} if state["oom_in_batch"] else {}),
             })
             state["batch_index"] += 1
             state["questions_done"] = state.get("questions_done", 0) + n
@@ -411,6 +514,7 @@ def main(argv=None):
                 "status": status, "wall_seconds": round(time.time() - t0, 1),
                 "judge_calls": state.get("judge_calls"),
                 "forced_first_retrievals": state.get("forced_first_retrievals"),
+                "oom_retries": state.get("oom_retries"),
                 "batches": state.get("batch_index"), "models": state.get("models"),
                 "fork_commit": _git_commit(), "versions": _versions(),
                 "finished": time.strftime("%Y-%m-%d %H:%M:%S"),
