@@ -1,0 +1,915 @@
+8.2s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.2s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.2s 3 0.00s - to python to disable frozen modules.
+8.2s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.8s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.8s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.8s 7 0.00s - to python to disable frozen modules.
+8.8s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11.0s 9 MODE run | DATASET hotpotqa | OUT /kaggle/working | WORK /tmp/s2g
+11.1s 10 Tesla T4, 15360 MiB, 7.5, 580.178.04
+11.1s 11 Tesla T4, 15360 MiB, 7.5, 580.178.04
+11.1s 12 total        used        free      shared  buff/cache   available
+11.1s 13 Mem:              31           1          25           0           5          30
+11.1s 14 Filesystem      Size  Used Avail Use% Mounted on
+11.1s 15 overlay         8.0T  5.6T  2.5T  70% /
+11.1s 16 cpus: 4
+11.1s 17 
+11.1s 18 platform flags: ['--fp16', '--t4x2', '--max_mem0', '6GiB', '--max_mem1', '12GiB']
+12.1s 19 access OK: meta-llama/Meta-Llama-3-8B-Instruct
+12.1s 20 access OK: meta-llama/Llama-3.2-3B-Instruct
+12.5s 21 java 21 /usr/lib/jvm/java-21-openjdk-amd64
+12.6s 22 $ /usr/bin/python3 -m pip install -q uv
+16.7s 23 $ /usr/bin/python3 -m uv venv /tmp/s2g/venv --python 3.12 -q
+17.2s 24 $ /usr/bin/python3 -m uv pip install -q --python /tmp/s2g/venv/bin/python torch==2.9.1 --index-url https://download.pytorch.org/whl/cu126
+64.6s 25 $ /usr/bin/python3 -m uv pip install -q --python /tmp/s2g/venv/bin/python --exclude-newer 2026-01-17T00:00:00Z transformers==4.57.6 peft==0.18.0 accelerate==1.12.0 datasets==4.4.2 pyserini==1.3.0 faiss-cpu pysbd==0.3.4 sentencepiece protobuf openai pandas scikit-learn
+85.1s 26 $ /usr/bin/python3 -m uv pip install -q --python /tmp/s2g/venv/bin/python --no-deps beir==2.2.0
+90.8s 27 torch 2.9.1+cu126 cuda True 2
+90.8s 28 {'transformers': '4.57.6', 'peft': '0.18.0', 'accelerate': '1.12.0', 'pyserini': '1.3.0', 'datasets': '4.4.2'}
+90.8s 29 
+90.8s 30 model download started (log: /tmp/s2g/download.log)
+90.8s 31 $ git clone -q --depth 1 --branch hossein https://github.com/hossein-ahmadzadeh/S2G-RAG.git /tmp/s2g/repo
+100.5s 32 commit 62025ffb4a | variant nojudge | experiment hotpotqa_s2g_bm25_n1000_t4_k6_nojudge
+155.6s 33 $ /tmp/s2g/venv/bin/python data/prepare_hotpotqa.py
+219.2s 34 10000
+219.3s 35 7405
+227.0s 36 Train data saved to data/original/hotpotqa_train.csv
+227.0s 37 Dev data saved to data/original/hotpotqa_dev.csv
+229.0s 38 /tmp/s2g/repo/data/original/hotpotqa_dev.csv 7405 rows
+229.3s 39 corpus: /kaggle/input/datasets/hosseinahmadzadeh/s2g-hotpotqa-bm25/s2g_bm25_hotpotqa/corpus/corpus.pkl
+229.3s 40 index: /kaggle/input/datasets/hosseinahmadzadeh/s2g-hotpotqa-bm25/s2g_bm25_hotpotqa/pyserini_index/hotpotqa_ircot_fullwiki
+229.3s 41 settings: {'index_dir': '/kaggle/input/datasets/hosseinahmadzadeh/s2g-hotpotqa-bm25/s2g_bm25_hotpotqa/pyserini_index/hotpotqa_ircot_fullwiki', 'k1': 0.9, 'b': 0.4, 'source': 'official_fullwiki'}
+229.3s 42 $ /tmp/s2g/venv/bin/python -c 'import pickle, sys
+229.3s 43 from pyserini.search.lucene import LuceneSearcher
+229.3s 44 st = pickle.load(open(sys.argv[1], '"'"'rb'"'"'))
+229.3s 45 s = LuceneSearcher(st['"'"'index_dir'"'"']); s.set_bm25(st.get('"'"'k1'"'"', 0.9), st.get('"'"'b'"'"', 0.4))
+229.3s 46 print('"'"'documents in index:'"'"', s.num_docs)
+229.3s 47 for h in s.search(sys.argv[2], k=3): print('"'"' '"'"', h.docid, round(h.score, 2))
+229.3s 48 ' /tmp/s2g/repo/bm25_search/corpus/retriever_settings.pkl 'Home Alone director'
+252.7s 49 documents in index: 5233329
+254.4s 50 695249 10.4
+254.4s 51 4460957 9.34
+254.4s 52 42199645 8.93
+255.8s 53 LLAMA_PATH /tmp/s2g/hf/hub/models--meta-llama--Meta-Llama-3-8B-Instruct/snapshots/8afb486c1db24fe5011ec46dfbe5b5dccdb575c2
+255.8s 54 SUFF_BASE_PATH /tmp/s2g/hf/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+255.8s 55 SUFF_LORA_PATH /tmp/s2g/repo/LoraCheckpoint
+255.8s 56 questions [0, 1000): starting at 0
+255.8s 57 $ /tmp/s2g/venv/bin/python s2g_team/variant_runner.py --no_judge --fp16 --t4x2 --max_mem0 6GiB --max_mem1 12GiB --meta_out /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_nojudge/run_meta.jsonl --judge_log /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_nojudge/judge_log.jsonl --timing_log /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_nojudge/timing.jsonl --experiment_name hotpotqa_s2g_bm25_n1000_t4_k6_nojudge --dataset_name hotpotqa --input_path /tmp/s2g/repo/data/original/hotpotqa_dev.csv --output_path /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_nojudge/predictions.csv --log_path /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_nojudge/log.txt --start_index 0 --end_index 1000 --batch_size 8 --max_turns 4 --top_docs 6
+263.8s 58 [variant_runner] variant=nojudge  switches={'no_judge': True, 'judge_log': '/kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_nojudge/judge_log.jsonl', 'timing_log': '/kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_nojudge/timing.jsonl', 'meta_out': '/kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_nojudge/run_meta.jsonl', 'fp16': True, 't4x2': True, 'max_mem0': '6GiB', 'max_mem1': '12GiB'}
+278.4s 59 `torch_dtype` is deprecated! Use `dtype` instead!
+365.8s 60 [INFO] Loading sufficiency LoRA from /tmp/s2g/repo/LoraCheckpoint
+368.7s 61 [variant_runner] loaded: {"reasoner": {"class": "LlamaForCausalLM", "dtype": "torch.float16", "modules_per_device": {"0": 10, "1": 26}, "has_lora": false}, "judge": {"class": "PeftModelForCausalLM", "dtype": "torch.float16", "device": "cuda:0", "has_lora": true}}
+369.2s 62 [Subset] Using rows [0, 1000) -> 1000 rows
+417.5s 63 Asking to truncate to max_length but no maximum length is provided and the model has no predefined maximum length. Default to no truncation.
+417.6s 64 The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+417.6s 65 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+434.9s 66 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+452.0s 67 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+469.8s 68 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+488.0s 69 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+509.9s 70 [variant_runner] batch 1: 8 q in 140.7s (8 q this session), judge calls 5, peak GiB [12.84, 13.11]
+542.6s 71 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+558.0s 72 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+574.2s 73 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+591.0s 74 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+606.6s 75 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+632.8s 76 [variant_runner] batch 2: 8 q in 122.9s (16 q this session), judge calls 5, peak GiB [12.44, 12.59]
+659.9s 77 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+673.3s 78 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+687.4s 79 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+701.9s 80 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+715.2s 81 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+737.2s 82 [variant_runner] batch 3: 8 q in 104.3s (24 q this session), judge calls 5, peak GiB [12.31, 12.42]
+760.0s 83 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+783.1s 84 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+808.7s 85 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+831.7s 86 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+854.3s 87 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+871.6s 88 [variant_runner] batch 4: 8 q in 134.4s (32 q this session), judge calls 5, peak GiB [13.47, 13.93]
+890.5s 89 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+906.4s 90 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+923.2s 91 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+939.9s 92 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+955.6s 93 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+973.2s 94 [variant_runner] batch 5: 8 q in 101.6s (40 q this session), judge calls 5, peak GiB [12.63, 12.84]
+989.6s 95 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1007.6s 96 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1026.9s 97 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1045.5s 98 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1062.9s 99 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1075.7s 100 [variant_runner] batch 6: 8 q in 102.4s (48 q this session), judge calls 5, peak GiB [12.82, 13.09]
+1092.6s 101 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1109.5s 102 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1127.4s 103 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1144.7s 104 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1161.0s 105 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1181.4s 106 [variant_runner] batch 7: 8 q in 105.7s (56 q this session), judge calls 5, peak GiB [12.62, 12.82]
+1195.2s 107 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1213.9s 108 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1233.9s 109 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1252.5s 110 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1270.5s 111 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1297.9s 112 [variant_runner] batch 8: 8 q in 116.5s (64 q this session), judge calls 5, peak GiB [12.71, 12.94]
+1311.9s 113 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1338.1s 114 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1365.2s 115 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1390.9s 116 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1416.7s 117 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1434.3s 118 [variant_runner] batch 9: 8 q in 136.4s (72 q this session), judge calls 5, peak GiB [12.6, 12.79]
+1448.7s 119 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1465.7s 120 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1483.7s 121 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1502.0s 122 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1519.0s 123 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1534.4s 124 [variant_runner] batch 10: 8 q in 100.1s (80 q this session), judge calls 5, peak GiB [12.54, 12.73]
+1547.3s 125 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1563.6s 126 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1580.9s 127 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1598.5s 128 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1614.7s 129 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1631.5s 130 [variant_runner] batch 11: 8 q in 97.1s (88 q this session), judge calls 5, peak GiB [12.6, 12.8]
+1642.3s 131 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1654.7s 132 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1667.6s 133 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1681.0s 134 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1693.7s 135 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1706.3s 136 [variant_runner] batch 12: 8 q in 74.7s (96 q this session), judge calls 5, peak GiB [12.28, 12.38]
+1717.2s 137 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1731.9s 138 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1747.2s 139 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1763.5s 140 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1779.2s 141 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1794.4s 142 [variant_runner] batch 13: 8 q in 88.2s (104 q this session), judge calls 5, peak GiB [12.44, 12.59]
+1805.2s 143 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1821.0s 144 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1837.5s 145 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1855.0s 146 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1871.5s 147 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1888.7s 148 [variant_runner] batch 14: 8 q in 94.2s (112 q this session), judge calls 5, peak GiB [12.65, 12.86]
+1899.1s 149 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1915.7s 150 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1932.9s 151 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1951.2s 152 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1968.0s 153 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1991.5s 154 [variant_runner] batch 15: 8 q in 102.8s (120 q this session), judge calls 5, peak GiB [12.59, 12.79]
+2002.4s 155 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2017.1s 156 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2032.4s 157 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2048.7s 158 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2063.5s 159 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2084.9s 160 [variant_runner] batch 16: 8 q in 93.4s (128 q this session), judge calls 5, peak GiB [12.5, 12.67]
+2095.3s 161 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2111.3s 162 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2128.3s 163 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2145.8s 164 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2161.9s 165 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2179.7s 166 [variant_runner] batch 17: 8 q in 94.8s (136 q this session), judge calls 5, peak GiB [12.65, 12.86]
+2188.8s 167 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2204.4s 168 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2221.0s 169 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2237.8s 170 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2253.3s 171 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2268.9s 172 [variant_runner] batch 18: 8 q in 89.2s (144 q this session), judge calls 5, peak GiB [12.59, 12.78]
+2279.6s 173 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2296.1s 174 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2313.5s 175 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2331.5s 176 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2348.1s 177 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2376.5s 178 [variant_runner] batch 19: 8 q in 107.6s (152 q this session), judge calls 5, peak GiB [12.62, 12.83]
+2385.4s 179 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2404.8s 180 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2425.9s 181 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2445.4s 182 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2464.2s 183 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2480.9s 184 [variant_runner] batch 20: 8 q in 104.4s (160 q this session), judge calls 5, peak GiB [13.03, 13.37]
+2490.5s 185 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2508.2s 186 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2526.7s 187 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2544.3s 188 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2561.2s 189 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2578.8s 190 [variant_runner] batch 21: 8 q in 97.9s (168 q this session), judge calls 5, peak GiB [12.78, 13.04]
+2586.8s 191 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2599.6s 192 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2613.0s 193 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2626.2s 194 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2638.9s 195 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2656.8s 196 [variant_runner] batch 22: 8 q in 78.0s (176 q this session), judge calls 5, peak GiB [12.23, 12.31]
+2665.0s 197 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2683.1s 198 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2702.5s 199 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2721.8s 200 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2739.6s 201 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2755.3s 202 [variant_runner] batch 23: 8 q in 98.4s (184 q this session), judge calls 5, peak GiB [12.85, 13.13]
+2764.4s 203 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2785.4s 204 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2808.5s 205 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2830.2s 206 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2850.5s 207 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2884.3s 208 [variant_runner] batch 24: 8 q in 128.9s (192 q this session), judge calls 5, peak GiB [13.22, 13.61]
+2891.8s 209 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2909.2s 210 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2927.4s 211 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2945.2s 212 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2962.4s 213 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2978.4s 214 [variant_runner] batch 25: 8 q in 94.2s (200 q this session), judge calls 5, peak GiB [12.79, 13.04]
+2985.9s 215 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3000.1s 216 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3015.0s 217 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3029.8s 218 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3044.0s 219 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3061.0s 220 [variant_runner] batch 26: 8 q in 82.5s (208 q this session), judge calls 5, peak GiB [12.4, 12.54]
+3068.0s 221 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3083.1s 222 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3098.8s 223 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3114.7s 224 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3129.7s 225 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3144.3s 226 [variant_runner] batch 27: 8 q in 83.3s (216 q this session), judge calls 5, peak GiB [12.6, 12.79]
+3151.6s 227 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3170.4s 228 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3190.6s 229 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3210.1s 230 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3228.6s 231 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3247.1s 232 [variant_runner] batch 28: 8 q in 102.8s (224 q this session), judge calls 5, peak GiB [12.85, 13.12]
+3253.9s 233 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3272.7s 234 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3292.5s 235 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3311.4s 236 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3329.8s 237 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3346.6s 238 [variant_runner] batch 29: 8 q in 99.5s (232 q this session), judge calls 5, peak GiB [12.7, 12.93]
+3353.1s 239 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3368.6s 240 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3384.9s 241 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3400.5s 242 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3415.8s 243 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3428.7s 244 [variant_runner] batch 30: 8 q in 82.1s (240 q this session), judge calls 5, peak GiB [12.57, 12.75]
+3434.5s 245 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3454.0s 246 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3474.8s 247 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3494.7s 248 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3513.7s 249 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3535.2s 250 [variant_runner] batch 31: 8 q in 106.5s (248 q this session), judge calls 5, peak GiB [12.92, 13.22]
+3542.1s 251 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3558.0s 252 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3574.6s 253 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3590.7s 254 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3606.3s 255 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3623.2s 256 [variant_runner] batch 32: 8 q in 88.0s (256 q this session), judge calls 5, peak GiB [12.6, 12.79]
+3628.5s 257 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3642.3s 258 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3656.8s 259 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3671.2s 260 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3685.1s 261 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3698.8s 262 [variant_runner] batch 33: 8 q in 75.6s (264 q this session), judge calls 5, peak GiB [12.37, 12.49]
+3705.5s 263 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3724.5s 264 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3744.6s 265 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3764.2s 266 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3783.0s 267 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3806.6s 268 [variant_runner] batch 34: 8 q in 107.8s (272 q this session), judge calls 5, peak GiB [12.76, 13.01]
+3811.8s 269 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3828.4s 270 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3845.8s 271 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3862.4s 272 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3878.4s 273 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3893.6s 274 [variant_runner] batch 35: 8 q in 87.1s (280 q this session), judge calls 5, peak GiB [12.45, 12.6]
+3899.0s 275 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3913.9s 276 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3929.5s 277 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3944.6s 278 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3959.2s 279 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3972.3s 280 [variant_runner] batch 36: 8 q in 78.7s (288 q this session), judge calls 5, peak GiB [12.41, 12.56]
+3977.5s 281 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3995.2s 282 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4014.0s 283 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4032.4s 284 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4049.9s 285 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4070.2s 286 [variant_runner] batch 37: 8 q in 97.9s (296 q this session), judge calls 5, peak GiB [12.83, 13.11]
+4075.0s 287 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4092.9s 288 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4111.5s 289 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4129.4s 290 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4146.8s 291 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4162.3s 292 [variant_runner] batch 38: 8 q in 92.1s (304 q this session), judge calls 5, peak GiB [12.75, 13.0]
+4167.7s 293 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4184.1s 294 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4201.2s 295 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4217.7s 296 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4233.9s 297 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4253.6s 298 [variant_runner] batch 39: 8 q in 91.3s (312 q this session), judge calls 5, peak GiB [12.59, 12.79]
+4258.1s 299 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4275.8s 300 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4294.2s 301 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4311.9s 302 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4329.0s 303 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4346.5s 304 [variant_runner] batch 40: 8 q in 92.9s (320 q this session), judge calls 5, peak GiB [12.71, 12.94]
+4350.6s 305 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4368.2s 306 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4386.4s 307 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4404.0s 308 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4421.3s 309 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4438.6s 310 [variant_runner] batch 41: 8 q in 92.0s (328 q this session), judge calls 5, peak GiB [12.77, 13.02]
+4443.4s 311 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4459.6s 312 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4476.6s 313 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4492.9s 314 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4508.7s 315 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4523.2s 316 [variant_runner] batch 42: 8 q in 84.6s (336 q this session), judge calls 5, peak GiB [12.65, 12.86]
+4527.4s 317 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4542.1s 318 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4557.5s 319 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4572.7s 320 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4587.2s 321 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4604.7s 322 [variant_runner] batch 43: 8 q in 81.5s (344 q this session), judge calls 5, peak GiB [12.39, 12.53]
+4608.8s 323 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4623.3s 324 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4638.4s 325 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4653.3s 326 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4667.5s 327 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4683.9s 328 [variant_runner] batch 44: 8 q in 79.1s (352 q this session), judge calls 5, peak GiB [12.44, 12.6]
+4688.1s 329 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4705.3s 330 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4723.5s 331 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4741.1s 332 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4758.0s 333 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4771.7s 334 [variant_runner] batch 45: 8 q in 87.8s (360 q this session), judge calls 5, peak GiB [12.76, 13.01]
+4776.3s 335 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4790.4s 336 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4805.3s 337 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4819.9s 338 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4834.1s 339 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4848.2s 340 [variant_runner] batch 46: 8 q in 76.5s (368 q this session), judge calls 5, peak GiB [12.4, 12.54]
+4851.6s 341 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4868.9s 342 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4886.9s 343 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4904.6s 344 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4921.7s 345 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4944.4s 346 [variant_runner] batch 47: 8 q in 96.2s (376 q this session), judge calls 5, peak GiB [12.55, 12.74]
+4949.1s 347 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4963.7s 348 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4979.1s 349 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4994.0s 350 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5008.4s 351 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5023.7s 352 [variant_runner] batch 48: 8 q in 79.2s (384 q this session), judge calls 5, peak GiB [12.52, 12.7]
+5027.7s 353 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5043.2s 354 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5059.4s 355 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5075.6s 356 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5091.1s 357 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5105.2s 358 [variant_runner] batch 49: 8 q in 81.5s (392 q this session), judge calls 5, peak GiB [12.56, 12.74]
+5108.4s 359 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5124.3s 360 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5140.9s 361 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5157.6s 362 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5173.5s 363 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5192.8s 364 [variant_runner] batch 50: 8 q in 87.6s (400 q this session), judge calls 5, peak GiB [12.65, 12.86]
+5195.8s 365 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5210.8s 366 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5226.4s 367 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5241.9s 368 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5256.9s 369 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5271.6s 370 [variant_runner] batch 51: 8 q in 78.8s (408 q this session), judge calls 5, peak GiB [12.52, 12.69]
+5274.9s 371 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5287.3s 372 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5300.1s 373 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5313.1s 374 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5325.7s 375 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5345.9s 376 [variant_runner] batch 52: 8 q in 74.3s (416 q this session), judge calls 5, peak GiB [12.24, 12.33]
+5348.5s 377 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5365.8s 378 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5383.8s 379 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5401.7s 380 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5419.0s 381 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5433.4s 382 [variant_runner] batch 53: 8 q in 87.4s (424 q this session), judge calls 5, peak GiB [12.8, 13.06]
+5436.1s 383 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5449.3s 384 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5462.9s 385 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5476.7s 386 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5489.9s 387 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5505.5s 388 [variant_runner] batch 54: 8 q in 72.1s (432 q this session), judge calls 5, peak GiB [12.3, 12.41]
+5508.3s 389 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5522.7s 390 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5537.4s 391 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5552.5s 392 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5567.2s 393 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5584.3s 394 [variant_runner] batch 55: 8 q in 78.7s (440 q this session), judge calls 5, peak GiB [12.36, 12.48]
+5587.3s 395 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5606.2s 396 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5626.3s 397 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5645.9s 398 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5664.8s 399 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5686.1s 400 [variant_runner] batch 56: 8 q in 101.8s (448 q this session), judge calls 5, peak GiB [13.03, 13.36]
+5688.9s 401 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5706.4s 402 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5724.0s 403 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5741.3s 404 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5758.3s 405 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5779.4s 406 [variant_runner] batch 57: 8 q in 93.2s (456 q this session), judge calls 5, peak GiB [12.68, 12.9]
+5782.1s 407 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5797.6s 408 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5813.4s 409 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5829.1s 410 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5844.4s 411 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5862.9s 412 [variant_runner] batch 58: 8 q in 83.5s (464 q this session), judge calls 5, peak GiB [12.48, 12.64]
+5865.5s 413 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5880.6s 414 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5895.9s 415 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5911.4s 416 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5926.4s 417 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5956.7s 418 [variant_runner] batch 59: 8 q in 93.7s (472 q this session), judge calls 5, peak GiB [12.33, 12.45]
+5959.5s 419 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5974.0s 420 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5988.7s 421 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6003.5s 422 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6017.9s 423 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6031.0s 424 [variant_runner] batch 60: 8 q in 74.3s (480 q this session), judge calls 5, peak GiB [12.44, 12.59]
+6033.3s 425 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6047.4s 426 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6061.7s 427 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6076.2s 428 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6090.5s 429 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6111.8s 430 [variant_runner] batch 61: 8 q in 80.8s (488 q this session), judge calls 5, peak GiB [12.4, 12.53]
+6114.8s 431 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6131.8s 432 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6149.4s 433 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6167.0s 434 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6184.0s 435 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6199.4s 436 [variant_runner] batch 62: 8 q in 87.7s (496 q this session), judge calls 5, peak GiB [12.74, 12.99]
+6201.9s 437 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6217.9s 438 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6234.5s 439 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6250.9s 440 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6266.8s 441 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6282.2s 442 [variant_runner] batch 63: 8 q in 82.8s (504 q this session), judge calls 5, peak GiB [12.64, 12.85]
+6284.7s 443 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6302.4s 444 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6320.9s 445 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6338.8s 446 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6356.4s 447 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6376.6s 448 [variant_runner] batch 64: 8 q in 94.3s (512 q this session), judge calls 5, peak GiB [12.77, 13.01]
+6379.9s 449 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6398.6s 450 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6418.0s 451 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6436.7s 452 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6455.0s 453 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6477.4s 454 [variant_runner] batch 65: 8 q in 100.8s (520 q this session), judge calls 5, peak GiB [12.79, 13.04]
+6479.4s 455 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6496.4s 456 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6513.4s 457 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6530.3s 458 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6547.0s 459 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6568.8s 460 [variant_runner] batch 66: 8 q in 91.4s (528 q this session), judge calls 5, peak GiB [12.63, 12.84]
+6571.4s 461 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6589.8s 462 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6608.6s 463 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6627.1s 464 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6645.2s 465 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6663.8s 466 [variant_runner] batch 67: 8 q in 95.0s (536 q this session), judge calls 5, peak GiB [12.66, 12.88]
+6666.4s 467 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6682.1s 468 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6698.1s 469 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6713.8s 470 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6729.1s 471 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6744.5s 472 [variant_runner] batch 68: 8 q in 80.6s (544 q this session), judge calls 5, peak GiB [12.57, 12.76]
+6746.8s 473 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6763.1s 474 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6780.0s 475 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6796.6s 476 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6812.6s 477 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6842.7s 478 [variant_runner] batch 69: 8 q in 98.2s (552 q this session), judge calls 5, peak GiB [12.5, 12.67]
+6845.0s 479 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6857.9s 480 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6870.9s 481 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6884.0s 482 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6896.8s 483 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6916.8s 484 [variant_runner] batch 70: 8 q in 74.1s (560 q this session), judge calls 5, peak GiB [12.11, 12.16]
+6919.1s 485 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6932.4s 486 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6946.3s 487 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6960.6s 488 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6974.1s 489 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6986.8s 490 [variant_runner] batch 71: 8 q in 70.0s (568 q this session), judge calls 5, peak GiB [12.42, 12.56]
+6989.4s 491 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7006.5s 492 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7024.4s 493 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7042.2s 494 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7059.2s 495 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7079.5s 496 [variant_runner] batch 72: 8 q in 92.7s (576 q this session), judge calls 5, peak GiB [12.82, 13.09]
+7081.8s 497 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7099.6s 498 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7118.1s 499 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7136.1s 500 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7153.7s 501 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7166.0s 502 [variant_runner] batch 73: 8 q in 86.5s (584 q this session), judge calls 5, peak GiB [12.9, 13.19]
+7167.6s 503 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7182.1s 504 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7197.0s 505 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7211.7s 506 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7226.3s 507 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7248.6s 508 [variant_runner] batch 74: 8 q in 82.6s (592 q this session), judge calls 5, peak GiB [12.45, 12.6]
+7250.7s 509 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7271.1s 510 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7292.2s 511 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7312.6s 512 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7332.8s 513 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7359.2s 514 [variant_runner] batch 75: 8 q in 110.6s (600 q this session), judge calls 5, peak GiB [12.89, 13.18]
+7361.5s 515 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7378.3s 516 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7395.2s 517 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7412.3s 518 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7429.0s 519 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7449.4s 520 [variant_runner] batch 76: 8 q in 90.1s (608 q this session), judge calls 5, peak GiB [12.73, 12.96]
+7451.5s 521 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7470.8s 522 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7490.4s 523 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7509.9s 524 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7529.2s 525 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7549.0s 526 [variant_runner] batch 77: 8 q in 99.6s (616 q this session), judge calls 5, peak GiB [12.8, 13.06]
+7551.3s 527 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7567.4s 528 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7583.6s 529 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7599.7s 530 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7615.6s 531 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7632.2s 532 [variant_runner] batch 78: 8 q in 83.1s (624 q this session), judge calls 5, peak GiB [12.61, 12.81]
+7634.6s 533 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7649.5s 534 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7664.6s 535 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7679.8s 536 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7694.6s 537 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7716.1s 538 [variant_runner] batch 79: 8 q in 83.9s (632 q this session), judge calls 5, peak GiB [12.48, 12.65]
+7718.4s 539 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7735.0s 540 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7752.0s 541 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7769.0s 542 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7785.5s 543 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7798.7s 544 [variant_runner] batch 80: 8 q in 82.7s (640 q this session), judge calls 5, peak GiB [12.6, 12.79]
+7800.3s 545 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7818.3s 546 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7836.6s 547 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7854.9s 548 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7872.8s 549 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7886.9s 550 [variant_runner] batch 81: 8 q in 88.1s (648 q this session), judge calls 5, peak GiB [12.8, 13.06]
+7888.7s 551 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7905.5s 552 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7922.2s 553 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7938.9s 554 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7955.5s 555 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7976.7s 556 [variant_runner] batch 82: 8 q in 89.8s (656 q this session), judge calls 5, peak GiB [12.49, 12.66]
+7978.9s 557 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7993.1s 558 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8007.6s 559 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8022.2s 560 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8036.5s 561 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8050.6s 562 [variant_runner] batch 83: 8 q in 73.8s (664 q this session), judge calls 5, peak GiB [12.43, 12.57]
+8052.0s 563 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8065.2s 564 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8078.6s 565 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8092.0s 566 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8105.4s 567 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8122.6s 568 [variant_runner] batch 84: 8 q in 72.0s (672 q this session), judge calls 5, peak GiB [12.35, 12.48]
+8124.7s 569 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8150.9s 570 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8177.7s 571 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8204.1s 572 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8230.3s 573 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8246.0s 574 [variant_runner] batch 85: 8 q in 123.4s (680 q this session), judge calls 5, peak GiB [12.64, 12.85]
+8247.5s 575 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8262.3s 576 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8277.0s 577 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8291.8s 578 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8306.3s 579 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8320.9s 580 [variant_runner] batch 86: 8 q in 74.8s (688 q this session), judge calls 5, peak GiB [12.46, 12.62]
+8322.3s 581 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8339.8s 582 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8357.3s 583 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8375.1s 584 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8392.4s 585 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8408.7s 586 [variant_runner] batch 87: 8 q in 87.8s (696 q this session), judge calls 5, peak GiB [12.78, 13.03]
+8409.9s 587 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8423.1s 588 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8436.3s 589 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8449.7s 590 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8462.8s 591 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8484.6s 592 [variant_runner] batch 88: 8 q in 75.8s (704 q this session), judge calls 5, peak GiB [12.27, 12.37]
+8486.2s 593 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8501.9s 594 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8517.8s 595 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8533.7s 596 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8549.4s 597 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8568.2s 598 [variant_runner] batch 89: 8 q in 83.6s (712 q this session), judge calls 5, peak GiB [12.51, 12.68]
+8569.3s 599 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8587.2s 600 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8605.6s 601 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8623.8s 602 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8641.4s 603 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8656.0s 604 [variant_runner] batch 90: 8 q in 87.8s (720 q this session), judge calls 5, peak GiB [12.85, 13.12]
+8657.7s 605 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8674.5s 606 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8691.6s 607 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8708.6s 608 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8725.3s 609 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8742.0s 610 [variant_runner] batch 91: 8 q in 85.9s (728 q this session), judge calls 5, peak GiB [12.7, 12.93]
+8743.4s 611 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8761.8s 612 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8780.8s 613 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8799.4s 614 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8817.6s 615 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8835.3s 616 [variant_runner] batch 92: 8 q in 93.3s (736 q this session), judge calls 5, peak GiB [12.74, 12.98]
+8836.7s 617 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8853.9s 618 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8871.5s 619 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8888.8s 620 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8905.8s 621 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8918.3s 622 [variant_runner] batch 93: 8 q in 83.0s (744 q this session), judge calls 5, peak GiB [12.67, 12.9]
+8920.1s 623 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8937.0s 624 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8954.0s 625 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8971.1s 626 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8987.7s 627 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9003.5s 628 [variant_runner] batch 94: 8 q in 85.1s (752 q this session), judge calls 5, peak GiB [12.69, 12.91]
+9004.6s 629 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9022.8s 630 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9041.5s 631 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9060.1s 632 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9078.3s 633 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9094.6s 634 [variant_runner] batch 95: 8 q in 91.1s (760 q this session), judge calls 5, peak GiB [12.75, 12.99]
+9095.8s 635 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9111.5s 636 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9127.3s 637 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9143.4s 638 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9159.0s 639 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9178.7s 640 [variant_runner] batch 96: 8 q in 84.1s (768 q this session), judge calls 5, peak GiB [12.58, 12.78]
+9180.2s 641 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9197.6s 642 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9215.5s 643 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9233.3s 644 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9250.7s 645 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9265.9s 646 [variant_runner] batch 97: 8 q in 87.2s (776 q this session), judge calls 5, peak GiB [12.8, 13.06]
+9267.8s 647 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9291.3s 648 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9315.4s 649 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9339.0s 650 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9362.4s 651 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9384.6s 652 [variant_runner] batch 98: 8 q in 118.7s (784 q this session), judge calls 5, peak GiB [13.31, 13.73]
+9385.9s 653 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9401.5s 654 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9417.3s 655 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9432.9s 656 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9448.6s 657 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9463.1s 658 [variant_runner] batch 99: 8 q in 78.4s (792 q this session), judge calls 5, peak GiB [12.51, 12.68]
+9464.2s 659 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9479.7s 660 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9495.3s 661 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9511.0s 662 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9526.6s 663 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9541.9s 664 [variant_runner] batch 100: 8 q in 78.8s (800 q this session), judge calls 5, peak GiB [12.55, 12.73]
+9542.8s 665 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9559.4s 666 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9576.3s 667 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9593.2s 668 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9609.9s 669 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9635.8s 670 [variant_runner] batch 101: 8 q in 93.9s (808 q this session), judge calls 5, peak GiB [12.67, 12.89]
+9636.9s 671 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9657.3s 672 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9678.0s 673 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9698.7s 674 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9718.8s 675 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9749.0s 676 [variant_runner] batch 102: 8 q in 113.1s (816 q this session), judge calls 5, peak GiB [13.0, 13.33]
+9750.2s 677 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9766.2s 678 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9782.3s 679 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9798.3s 680 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9814.2s 681 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9831.6s 682 [variant_runner] batch 103: 8 q in 82.6s (824 q this session), judge calls 5, peak GiB [12.4, 12.54]
+9832.8s 683 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9851.5s 684 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9870.4s 685 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9889.3s 686 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9907.9s 687 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9925.9s 688 [variant_runner] batch 104: 8 q in 94.3s (832 q this session), judge calls 5, peak GiB [12.72, 12.95]
+9927.1s 689 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9944.2s 690 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9961.5s 691 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9978.6s 692 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9995.5s 693 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10015.5s 694 [variant_runner] batch 105: 8 q in 89.6s (840 q this session), judge calls 5, peak GiB [12.77, 13.02]
+10016.6s 695 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10032.0s 696 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10047.5s 697 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10063.1s 698 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10078.4s 699 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10100.3s 700 [variant_runner] batch 106: 8 q in 84.7s (848 q this session), judge calls 5, peak GiB [12.57, 12.76]
+10101.3s 701 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10115.7s 702 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10130.3s 703 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10144.9s 704 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10159.2s 705 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10173.0s 706 [variant_runner] batch 107: 8 q in 72.8s (856 q this session), judge calls 5, peak GiB [12.51, 12.69]
+10174.1s 707 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10188.1s 708 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10202.2s 709 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10216.4s 710 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10230.5s 711 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10246.3s 712 [variant_runner] batch 108: 8 q in 73.2s (864 q this session), judge calls 5, peak GiB [12.37, 12.5]
+10247.3s 713 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10268.6s 714 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10290.4s 715 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10312.0s 716 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10333.3s 717 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10355.9s 718 [variant_runner] batch 109: 8 q in 109.6s (872 q this session), judge calls 5, peak GiB [13.05, 13.39]
+10357.3s 719 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10371.9s 720 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10386.5s 721 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10401.2s 722 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10415.8s 723 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10427.5s 724 [variant_runner] batch 110: 8 q in 71.5s (880 q this session), judge calls 5, peak GiB [12.44, 12.59]
+10428.7s 725 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10444.4s 726 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10460.3s 727 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10476.3s 728 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10492.3s 729 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10511.4s 730 [variant_runner] batch 111: 8 q in 84.0s (888 q this session), judge calls 5, peak GiB [12.62, 12.82]
+10512.5s 731 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10527.5s 732 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10542.5s 733 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10557.8s 734 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10572.9s 735 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10591.8s 736 [variant_runner] batch 112: 8 q in 80.3s (896 q this session), judge calls 5, peak GiB [12.43, 12.58]
+10593.0s 737 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10606.2s 738 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10619.7s 739 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10633.2s 740 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10646.6s 741 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10662.3s 742 [variant_runner] batch 113: 8 q in 70.5s (904 q this session), judge calls 5, peak GiB [12.36, 12.49]
+10663.0s 743 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10678.1s 744 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10693.2s 745 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10708.5s 746 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10723.7s 747 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10737.2s 748 [variant_runner] batch 114: 8 q in 74.8s (912 q this session), judge calls 5, peak GiB [12.45, 12.6]
+10738.4s 749 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10752.7s 750 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10767.1s 751 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10781.4s 752 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10795.8s 753 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10810.5s 754 [variant_runner] batch 115: 8 q in 73.3s (920 q this session), judge calls 5, peak GiB [12.41, 12.55]
+10811.3s 755 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10826.8s 756 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10842.3s 757 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10857.9s 758 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10873.3s 759 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10892.7s 760 [variant_runner] batch 116: 8 q in 82.2s (928 q this session), judge calls 5, peak GiB [12.47, 12.63]
+10893.5s 761 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10910.1s 762 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10926.8s 763 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10943.3s 764 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10959.7s 765 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10983.3s 766 [variant_runner] batch 117: 8 q in 90.6s (936 q this session), judge calls 5, peak GiB [12.45, 12.6]
+10984.1s 767 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11001.7s 768 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11019.4s 769 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11037.0s 770 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11054.4s 771 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11075.0s 772 [variant_runner] batch 118: 8 q in 91.6s (944 q this session), judge calls 5, peak GiB [12.72, 12.95]
+11076.0s 773 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11093.2s 774 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11110.4s 775 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11127.6s 776 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11144.7s 777 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11165.4s 778 [variant_runner] batch 119: 8 q in 90.4s (952 q this session), judge calls 5, peak GiB [12.74, 12.99]
+11166.4s 779 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11182.6s 780 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11199.1s 781 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11215.7s 782 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11231.9s 783 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11246.8s 784 [variant_runner] batch 120: 8 q in 81.3s (960 q this session), judge calls 5, peak GiB [12.56, 12.74]
+11247.8s 785 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11263.6s 786 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11279.7s 787 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11295.7s 788 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11311.6s 789 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11326.3s 790 [variant_runner] batch 121: 8 q in 79.5s (968 q this session), judge calls 5, peak GiB [12.69, 12.92]
+11327.5s 791 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11343.8s 792 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11360.2s 793 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11376.6s 794 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11392.8s 795 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11425.4s 796 [variant_runner] batch 122: 8 q in 99.1s (976 q this session), judge calls 5, peak GiB [12.54, 12.72]
+11426.5s 797 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11452.0s 798 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11477.9s 799 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11503.2s 800 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11528.3s 801 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11562.5s 802 [variant_runner] batch 123: 8 q in 137.1s (984 q this session), judge calls 5, peak GiB [13.42, 13.87]
+11563.4s 803 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11579.7s 804 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11596.0s 805 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11612.4s 806 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11628.7s 807 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11647.0s 808 [variant_runner] batch 124: 8 q in 84.5s (992 q this session), judge calls 5, peak GiB [12.65, 12.86]
+11647.8s 809 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11664.9s 810 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11681.9s 811 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11699.2s 812 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11716.2s 813 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11741.7s 814 [variant_runner] batch 125: 8 q in 94.7s (1000 q this session), judge calls 5, peak GiB [12.53, 12.71]
+11742.2s 815 Generation complete.
+11744.6s 816 
+11744.6s 817 finished 1000/1000 questions in 3.26 h of this session
+11744.6s 818 $ /tmp/s2g/venv/bin/python evaluate_S2G-RAG.py --experiment_name hotpotqa_s2g_bm25_n1000_t4_k6_nojudge
+11747.2s 819 S2G-RAG EM: 40.500
+11747.2s 820 S2G-RAG F1: 52.519
+11747.2s 821 Total Data Points: 1000
+11748.9s 822 {
+11748.9s 823 "experiment": "hotpotqa_s2g_bm25_n1000_t4_k6_nojudge",
+11748.9s 824 "dataset": "hotpotqa",
+11748.9s 825 "variant": "nojudge",
+11748.9s 826 "variant_flags": [
+11748.9s 827 "--no_judge"
+11748.9s 828 ],
+11748.9s 829 "platform_flags": [
+11748.9s 830 "--fp16",
+11748.9s 831 "--t4x2",
+11748.9s 832 "--max_mem0",
+11748.9s 833 "6GiB",
+11748.9s 834 "--max_mem1",
+11748.9s 835 "12GiB"
+11748.9s 836 ],
+11748.9s 837 "n": 1000,
+11748.9s 838 "EM": 40.5,
+11748.9s 839 "F1": 52.519,
+11748.9s 840 "correct_retrieval": 0.355,
+11748.9s 841 "average_turn": 5.0,
+11748.9s 842 "paper": null,
+11748.9s 843 "batch_size": 8,
+11748.9s 844 "max_turns": 4,
+11748.9s 845 "top_docs": 6,
+11748.9s 846 "remove_repeat_docs": false,
+11748.9s 847 "start_index": 0,
+11748.9s 848 "gpu": [
+11748.9s 849 "Tesla T4",
+11748.9s 850 "Tesla T4"
+11748.9s 851 ],
+11748.9s 852 "sessions": 1,
+11748.9s 853 "models": {
+11748.9s 854 "reasoner": {
+11748.9s 855 "class": "LlamaForCausalLM",
+11748.9s 856 "dtype": "torch.float16",
+11748.9s 857 "modules_per_device": {
+11748.9s 858 "0": 10,
+11748.9s 859 "1": 26
+11748.9s 860 },
+11748.9s 861 "has_lora": false
+11748.9s 862 },
+11748.9s 863 "judge": {
+11748.9s 864 "class": "PeftModelForCausalLM",
+11748.9s 865 "dtype": "torch.float16",
+11748.9s 866 "device": "cuda:0",
+11748.9s 867 "has_lora": true
+11748.9s 868 }
+11748.9s 869 },
+11748.9s 870 "versions": {
+11748.9s 871 "python": "3.12.3",
+11748.9s 872 "torch": "2.9.1+cu126",
+11748.9s 873 "transformers": "4.57.6",
+11748.9s 874 "peft": "0.18.0",
+11748.9s 875 "accelerate": "1.12.0",
+11748.9s 876 "gpus": [
+11748.9s 877 "Tesla T4",
+11748.9s 878 "Tesla T4"
+11748.9s 879 ]
+11748.9s 880 },
+11748.9s 881 "judge": null,
+11748.9s 882 "timing": {
+11748.9s 883 "batches_timed": 125,
+11748.9s 884 "loop_seconds": 11370.6,
+11748.9s 885 "sec_per_question": 11.371,
+11748.9s 886 "peak_gib_per_gpu": [
+11748.9s 887 13.47,
+11748.9s 888 13.93
+11748.9s 889 ]
+11748.9s 890 },
+11748.9s 891 "fork_branch": "hossein",
+11748.9s 892 "fork_commit": "62025ffb4aaf03c08e8cf2f6408e4b8d14c22d62",
+11748.9s 893 "judge_lora": "authors LoraCheckpoint",
+11748.9s 894 "finished": "2026-12-18 15:25"
+11748.9s 895 }
+11749.2s 896 no reference predictions attached; skipped
+11749.3s 897 session time 3.26 h
+11749.3s 898 
+11749.3s 899 /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_nojudge
+11749.3s 900 log.txt                          0.00 MB
+11749.3s 901 predictions.csv                 50.30 MB
+11749.3s 902 predictions.csv.gz               6.50 MB
+11749.3s 903 result.json                      0.00 MB
+11749.3s 904 run_meta.jsonl                   0.00 MB
+11749.3s 905 timing.jsonl                     0.02 MB
+11749.3s 906 
+11749.3s 907 Commit to your branch, folder results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_nojudge/ : result.json log.txt timing.jsonl run_meta.jsonl predictions.csv.gz judge_log.jsonl.gz (not the plain predictions.csv / judge_log.jsonl)
+11752.6s 908 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+11752.6s 909 cells[i][c] = re.sub('\\\\\|', '|', cell)
+11752.8s 910 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+11752.8s 911 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+11753.7s 912 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+11753.9s 913 [NbConvertApp] Writing 150201 bytes to __notebook__.ipynb
+11756.4s 914 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+11757.1s 915 [NbConvertApp] Writing 531404 bytes to __results__.html
