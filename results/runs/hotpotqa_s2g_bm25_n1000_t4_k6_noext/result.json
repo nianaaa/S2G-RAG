@@ -1,0 +1,82 @@
+{
+  "experiment": "hotpotqa_s2g_bm25_n1000_t4_k6_noext",
+  "dataset": "hotpotqa",
+  "variant": "noext",
+  "variant_flags": [
+    "--no_extractor"
+  ],
+  "platform_flags": [
+    "--fp16",
+    "--t4x2",
+    "--max_mem0",
+    "6GiB",
+    "--max_mem1",
+    "12GiB"
+  ],
+  "n": 1000,
+  "EM": 43.2,
+  "F1": 55.872,
+  "correct_retrieval": 0.66,
+  "average_turn": 3.69,
+  "paper": null,
+  "batch_size": 8,
+  "max_turns": 4,
+  "top_docs": 6,
+  "remove_repeat_docs": true,
+  "start_index": 0,
+  "gpu": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "sessions": 1,
+  "models": {
+    "reasoner": {
+      "class": "LlamaForCausalLM",
+      "dtype": "torch.float16",
+      "modules_per_device": {
+        "0": 10,
+        "1": 26
+      },
+      "has_lora": false
+    },
+    "judge": {
+      "class": "PeftModelForCausalLM",
+      "dtype": "torch.float16",
+      "device": "cuda:0",
+      "has_lora": true
+    }
+  },
+  "versions": {
+    "python": "3.12.3",
+    "torch": "2.9.1+cu126",
+    "transformers": "4.57.6",
+    "peft": "0.18.0",
+    "accelerate": "1.12.0",
+    "gpus": [
+      "Tesla T4",
+      "Tesla T4"
+    ]
+  },
+  "judge": {
+    "judge_outputs": 3695,
+    "parse_failures": 4,
+    "sufficient_rate": 0.1424,
+    "string_booleans": 0,
+    "string_false_read_as_true": 0,
+    "forced_first_retrievals": 0,
+    "mean_gap_items_when_insufficient": 0.999
+  },
+  "timing": {
+    "batches_timed": 125,
+    "loop_seconds": 15473.6,
+    "sec_per_question": 15.474,
+    "peak_gib_per_gpu": [
+      14.36,
+      14.28
+    ]
+  },
+  "fork_branch": "hossein",
+  "fork_commit": "a28a1812949b92a1958e9144c3aa977897d2d016",
+  "judge_lora": "authors LoraCheckpoint",
+  "finished": "2026-12-18 03:22"
+}

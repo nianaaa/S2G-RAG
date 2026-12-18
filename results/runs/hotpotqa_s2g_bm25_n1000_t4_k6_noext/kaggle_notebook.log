@@ -1,0 +1,1667 @@
+8.3s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.3s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.3s 3 0.00s - to python to disable frozen modules.
+8.3s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.9s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.9s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.9s 7 0.00s - to python to disable frozen modules.
+8.9s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11.1s 9 MODE run | DATASET hotpotqa | OUT /kaggle/working | WORK /tmp/s2g
+11.2s 10 Tesla T4, 15360 MiB, 7.5, 580.178.04
+11.2s 11 Tesla T4, 15360 MiB, 7.5, 580.178.04
+11.2s 12 total        used        free      shared  buff/cache   available
+11.2s 13 Mem:              31           1          25           0           5          30
+11.2s 14 Filesystem      Size  Used Avail Use% Mounted on
+11.2s 15 overlay         8.0T  5.6T  2.5T  70% /
+11.2s 16 cpus: 4
+11.2s 17 
+11.2s 18 platform flags: ['--fp16', '--t4x2', '--max_mem0', '6GiB', '--max_mem1', '12GiB']
+12.5s 19 access OK: meta-llama/Meta-Llama-3-8B-Instruct
+12.6s 20 access OK: meta-llama/Llama-3.2-3B-Instruct
+12.9s 21 java 21 /usr/lib/jvm/java-21-openjdk-amd64
+12.9s 22 $ /usr/bin/python3 -m pip install -q uv
+17.8s 23 $ /usr/bin/python3 -m uv venv /tmp/s2g/venv --python 3.12 -q
+18.4s 24 $ /usr/bin/python3 -m uv pip install -q --python /tmp/s2g/venv/bin/python torch==2.9.1 --index-url https://download.pytorch.org/whl/cu126
+58.7s 25 $ /usr/bin/python3 -m uv pip install -q --python /tmp/s2g/venv/bin/python --exclude-newer 2026-01-17T00:00:00Z transformers==4.57.6 peft==0.18.0 accelerate==1.12.0 datasets==4.4.2 pyserini==1.3.0 faiss-cpu pysbd==0.3.4 sentencepiece protobuf openai pandas scikit-learn
+75.1s 26 $ /usr/bin/python3 -m uv pip install -q --python /tmp/s2g/venv/bin/python --no-deps beir==2.2.0
+80.9s 27 torch 2.9.1+cu126 cuda True 2
+80.9s 28 {'transformers': '4.57.6', 'peft': '0.18.0', 'accelerate': '1.12.0', 'pyserini': '1.3.0', 'datasets': '4.4.2'}
+80.9s 29 
+80.9s 30 model download started (log: /tmp/s2g/download.log)
+80.9s 31 $ git clone -q --depth 1 --branch hossein https://github.com/hossein-ahmadzadeh/S2G-RAG.git /tmp/s2g/repo
+91.9s 32 commit a28a181294 | variant noext | experiment hotpotqa_s2g_bm25_n1000_t4_k6_noext
+107.9s 33 $ /tmp/s2g/venv/bin/python data/prepare_hotpotqa.py
+200.2s 34 10000
+200.2s 35 7405
+208.5s 36 Train data saved to data/original/hotpotqa_train.csv
+208.5s 37 Dev data saved to data/original/hotpotqa_dev.csv
+212.2s 38 /tmp/s2g/repo/data/original/hotpotqa_dev.csv 7405 rows
+213.9s 39 corpus: /kaggle/input/datasets/hosseinahmadzadeh/s2g-hotpotqa-bm25/s2g_bm25_hotpotqa/corpus/corpus.pkl
+213.9s 40 index: /kaggle/input/datasets/hosseinahmadzadeh/s2g-hotpotqa-bm25/s2g_bm25_hotpotqa/pyserini_index/hotpotqa_ircot_fullwiki
+213.9s 41 settings: {'index_dir': '/kaggle/input/datasets/hosseinahmadzadeh/s2g-hotpotqa-bm25/s2g_bm25_hotpotqa/pyserini_index/hotpotqa_ircot_fullwiki', 'k1': 0.9, 'b': 0.4, 'source': 'official_fullwiki'}
+213.9s 42 $ /tmp/s2g/venv/bin/python -c 'import pickle, sys
+213.9s 43 from pyserini.search.lucene import LuceneSearcher
+213.9s 44 st = pickle.load(open(sys.argv[1], '"'"'rb'"'"'))
+213.9s 45 s = LuceneSearcher(st['"'"'index_dir'"'"']); s.set_bm25(st.get('"'"'k1'"'"', 0.9), st.get('"'"'b'"'"', 0.4))
+213.9s 46 print('"'"'documents in index:'"'"', s.num_docs)
+213.9s 47 for h in s.search(sys.argv[2], k=3): print('"'"' '"'"', h.docid, round(h.score, 2))
+213.9s 48 ' /tmp/s2g/repo/bm25_search/corpus/retriever_settings.pkl 'Home Alone director'
+236.8s 49 documents in index: 5233329
+238.2s 50 695249 10.4
+238.2s 51 4460957 9.34
+238.2s 52 42199645 8.93
+239.6s 53 LLAMA_PATH /tmp/s2g/hf/hub/models--meta-llama--Meta-Llama-3-8B-Instruct/snapshots/8afb486c1db24fe5011ec46dfbe5b5dccdb575c2
+239.6s 54 SUFF_BASE_PATH /tmp/s2g/hf/hub/models--meta-llama--Llama-3.2-3B-Instruct/snapshots/0cb88a4f764b7a12671c53f0838cd831a0843b95
+239.6s 55 SUFF_LORA_PATH /tmp/s2g/repo/LoraCheckpoint
+239.6s 56 questions [0, 1000): starting at 0
+239.6s 57 $ /tmp/s2g/venv/bin/python s2g_team/variant_runner.py --no_extractor --fp16 --t4x2 --max_mem0 6GiB --max_mem1 12GiB --meta_out /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_noext/run_meta.jsonl --judge_log /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_noext/judge_log.jsonl --timing_log /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_noext/timing.jsonl --experiment_name hotpotqa_s2g_bm25_n1000_t4_k6_noext --dataset_name hotpotqa --input_path /tmp/s2g/repo/data/original/hotpotqa_dev.csv --output_path /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_noext/predictions.csv --log_path /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_noext/log.txt --start_index 0 --end_index 1000 --batch_size 8 --max_turns 4 --top_docs 6 --remove_repeat_docs
+247.9s 58 [variant_runner] variant=noext  switches={'no_extractor': True, 'judge_log': '/kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_noext/judge_log.jsonl', 'timing_log': '/kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_noext/timing.jsonl', 'meta_out': '/kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_noext/run_meta.jsonl', 'fp16': True, 't4x2': True, 'max_mem0': '6GiB', 'max_mem1': '12GiB'}
+262.3s 59 `torch_dtype` is deprecated! Use `dtype` instead!
+341.2s 60 [INFO] Loading sufficiency LoRA from /tmp/s2g/repo/LoraCheckpoint
+344.1s 61 [variant_runner] loaded: {"reasoner": {"class": "LlamaForCausalLM", "dtype": "torch.float16", "modules_per_device": {"0": 10, "1": 26}, "has_lora": false}, "judge": {"class": "PeftModelForCausalLM", "dtype": "torch.float16", "device": "cuda:0", "has_lora": true}}
+344.6s 62 [Subset] Using rows [0, 1000) -> 1000 rows
+344.6s 63 The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+344.6s 64 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+389.2s 65 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+412.9s 66 Asking to truncate to max_length but no maximum length is provided and the model has no predefined maximum length. Default to no truncation.
+412.9s 67 The following generation flags are not valid and may be ignored: ['temperature']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+412.9s 68 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+418.1s 69 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+434.7s 70 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+445.3s 71 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+455.3s 72 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+467.4s 73 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+482.1s 74 [variant_runner] batch 1: 8 q in 137.5s (8 q this session), judge calls 5, peak GiB [13.48, 11.96]
+482.2s 75 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+515.0s 76 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+535.6s 77 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+539.6s 78 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+556.2s 79 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+563.1s 80 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+580.1s 81 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+589.8s 82 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 518.00 MiB.
+590.0s 83 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+599.9s 84 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 518.00 MiB.
+600.1s 85 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+612.0s 86 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+621.7s 87 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+655.0s 88 [variant_runner] batch 2: 8 q in 172.8s (16 q this session), judge calls 5, peak GiB [14.32, 13.55]
+655.0s 89 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+685.4s 90 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+705.5s 91 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+712.5s 92 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+731.3s 93 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+738.0s 94 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+754.0s 95 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+772.6s 96 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+808.4s 97 [variant_runner] batch 3: 8 q in 153.4s (24 q this session), judge calls 5, peak GiB [14.14, 13.15]
+808.4s 98 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+834.7s 99 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+855.4s 100 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+861.7s 101 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+883.7s 102 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+888.7s 103 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+908.8s 104 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+914.2s 105 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+932.0s 106 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+958.0s 107 [variant_runner] batch 4: 8 q in 149.6s (32 q this session), judge calls 5, peak GiB [13.97, 12.87]
+958.1s 108 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+982.0s 109 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1002.5s 110 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1012.3s 111 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1028.0s 112 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1034.9s 113 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1049.4s 114 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1066.9s 115 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1098.9s 116 [variant_runner] batch 5: 8 q in 140.8s (40 q this session), judge calls 5, peak GiB [13.97, 13.03]
+1098.9s 117 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1121.2s 118 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1142.1s 119 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1148.8s 120 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1167.3s 121 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1181.2s 122 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1192.4s 123 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1206.6s 124 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1224.8s 125 [variant_runner] batch 6: 8 q in 125.8s (48 q this session), judge calls 5, peak GiB [13.93, 12.33]
+1224.8s 126 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1248.0s 127 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1264.1s 128 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1268.9s 129 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1289.4s 130 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1294.0s 131 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1303.4s 132 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 506.00 MiB.
+1303.7s 133 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1313.1s 134 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 506.00 MiB.
+1313.2s 135 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1325.3s 136 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1337.9s 137 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1343.9s 138 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 644.00 MiB.
+1344.1s 139 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1350.2s 140 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 644.00 MiB.
+1350.3s 141 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1364.9s 142 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1378.2s 143 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1400.0s 144 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 568.00 MiB.
+1400.4s 145 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1421.9s 146 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> split: CUDA out of memory. Tried to allocate 568.00 MiB.
+1422.2s 147 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1444.0s 148 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1475.0s 149 [variant_runner] batch 7: 8 q in 250.2s (56 q this session), judge calls 5, peak GiB [14.29, 14.2]
+1475.0s 150 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1495.3s 151 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1515.4s 152 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1521.5s 153 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1536.5s 154 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1551.2s 155 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1565.4s 156 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1572.0s 157 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1588.0s 158 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1608.4s 159 [variant_runner] batch 8: 8 q in 133.4s (64 q this session), judge calls 5, peak GiB [13.38, 12.44]
+1608.4s 160 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1626.4s 161 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1642.8s 162 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1648.6s 163 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1672.4s 164 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1680.5s 165 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1697.0s 166 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1707.0s 167 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 498.00 MiB.
+1707.3s 168 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1717.2s 169 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 498.00 MiB.
+1717.4s 170 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1730.8s 171 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1739.7s 172 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1769.4s 173 [variant_runner] batch 9: 8 q in 161.0s (72 q this session), judge calls 5, peak GiB [14.3, 13.46]
+1769.4s 174 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1788.7s 175 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1803.3s 176 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1814.8s 177 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1823.8s 178 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1829.2s 179 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1838.6s 180 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1850.3s 181 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1866.9s 182 [variant_runner] batch 10: 8 q in 97.5s (80 q this session), judge calls 5, peak GiB [12.69, 11.97]
+1867.0s 183 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1884.5s 184 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1898.1s 185 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1910.0s 186 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1920.7s 187 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1928.0s 188 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1936.1s 189 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1945.4s 190 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1957.3s 191 [variant_runner] batch 11: 8 q in 90.3s (88 q this session), judge calls 5, peak GiB [12.63, 11.45]
+1957.3s 192 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1972.3s 193 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+1988.2s 194 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+1995.3s 195 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2006.7s 196 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2017.6s 197 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2028.7s 198 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2044.3s 199 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2064.0s 200 [variant_runner] batch 12: 8 q in 106.7s (96 q this session), judge calls 5, peak GiB [13.34, 12.51]
+2064.0s 201 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2079.6s 202 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2096.4s 203 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2100.0s 204 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2116.3s 205 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2122.0s 206 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2139.2s 207 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2144.2s 208 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2154.1s 209 [variant_runner] out of GPU memory in the judge (4 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 482.00 MiB.
+2154.4s 210 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2164.5s 211 [variant_runner] out of GPU memory in the judge (4 prompts) -> split: CUDA out of memory. Tried to allocate 482.00 MiB.
+2164.6s 212 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2173.7s 213 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2184.6s 214 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2223.5s 215 [variant_runner] batch 13: 8 q in 159.5s (104 q this session), judge calls 5, peak GiB [14.3, 13.34]
+2223.5s 216 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2239.6s 217 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2255.1s 218 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2260.8s 219 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2276.5s 220 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2284.9s 221 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 568.00 MiB.
+2285.2s 222 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2293.8s 223 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 568.00 MiB.
+2294.0s 224 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2303.4s 225 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2316.0s 226 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2323.6s 227 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2330.5s 228 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 610.00 MiB.
+2330.7s 229 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2337.7s 230 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 610.00 MiB.
+2337.8s 231 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2349.8s 232 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2362.1s 233 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2416.3s 234 [variant_runner] batch 14: 8 q in 192.8s (112 q this session), judge calls 5, peak GiB [14.3, 14.15]
+2416.4s 235 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2431.1s 236 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2447.4s 237 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2451.0s 238 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2468.5s 239 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2481.5s 240 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2493.7s 241 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2503.1s 242 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2515.5s 243 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2537.4s 244 [variant_runner] batch 15: 8 q in 121.0s (120 q this session), judge calls 5, peak GiB [13.75, 12.11]
+2537.4s 245 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2553.5s 246 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2569.0s 247 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2579.8s 248 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2589.5s 249 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2594.8s 250 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2603.2s 251 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2613.0s 252 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2623.0s 253 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2623.1s 254 [variant_runner] out of GPU memory in the reasoner (1 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 388.00 MiB.
+2623.4s 255 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2630.7s 256 [variant_runner] batch 16: 8 q in 93.3s (128 q this session), judge calls 5, peak GiB [14.14, 11.97]
+2630.7s 257 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2646.0s 258 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2660.6s 259 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2668.9s 260 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2682.4s 261 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2687.8s 262 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2702.6s 263 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2711.2s 264 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2727.2s 265 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2747.2s 266 [variant_runner] batch 17: 8 q in 116.5s (136 q this session), judge calls 5, peak GiB [13.31, 12.47]
+2747.2s 267 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2760.7s 268 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2777.0s 269 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2784.8s 270 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2804.7s 271 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2819.3s 272 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2832.6s 273 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2839.7s 274 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2852.9s 275 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2874.7s 276 [variant_runner] batch 18: 8 q in 127.5s (144 q this session), judge calls 5, peak GiB [14.21, 12.27]
+2874.8s 277 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2888.3s 278 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2903.9s 279 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2919.7s 280 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2928.3s 281 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2936.0s 282 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2946.8s 283 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2956.5s 284 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+2972.9s 285 [variant_runner] batch 19: 8 q in 98.1s (152 q this session), judge calls 5, peak GiB [13.24, 11.57]
+2972.9s 286 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2986.1s 287 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+2999.1s 288 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3009.0s 289 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3021.3s 290 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3026.1s 291 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3039.9s 292 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3056.7s 293 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3089.2s 294 [variant_runner] batch 20: 8 q in 116.2s (160 q this session), judge calls 5, peak GiB [13.76, 12.89]
+3089.2s 295 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3102.1s 296 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3115.9s 297 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3122.1s 298 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3137.3s 299 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3144.7s 300 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3161.2s 301 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3180.3s 302 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3221.6s 303 [variant_runner] batch 21: 8 q in 132.4s (168 q this session), judge calls 5, peak GiB [14.01, 13.13]
+3221.6s 304 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3233.7s 305 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3246.8s 306 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3265.0s 307 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3276.2s 308 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3293.9s 309 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3301.2s 310 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 588.00 MiB.
+3301.5s 311 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3308.8s 312 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 588.00 MiB.
+3308.9s 313 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3323.4s 314 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3330.8s 315 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3369.3s 316 [variant_runner] batch 22: 8 q in 147.6s (176 q this session), judge calls 5, peak GiB [14.23, 14.02]
+3369.3s 317 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3382.2s 318 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3398.9s 319 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3401.6s 320 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3421.5s 321 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3431.6s 322 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3447.0s 323 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3466.0s 324 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3494.6s 325 [variant_runner] batch 23: 8 q in 125.4s (184 q this session), judge calls 5, peak GiB [13.94, 13.01]
+3494.7s 326 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3507.4s 327 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3522.7s 328 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3532.0s 329 [variant_runner] out of GPU memory in the judge (8 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 512.00 MiB.
+3532.3s 330 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3541.3s 331 [variant_runner] out of GPU memory in the judge (8 prompts) -> split: CUDA out of memory. Tried to allocate 512.00 MiB.
+3541.4s 332 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3552.7s 333 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3564.3s 334 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3574.2s 335 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3583.3s 336 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 498.00 MiB.
+3583.4s 337 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3592.9s 338 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 498.00 MiB.
+3593.0s 339 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3604.3s 340 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3616.8s 341 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3621.4s 342 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 698.00 MiB.
+3621.5s 343 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3626.0s 344 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 698.00 MiB.
+3626.2s 345 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3640.2s 346 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3655.7s 347 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3676.3s 348 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 612.00 MiB.
+3676.7s 349 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3697.3s 350 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> split: CUDA out of memory. Tried to allocate 612.00 MiB.
+3697.6s 351 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3717.2s 352 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3743.3s 353 [variant_runner] batch 24: 8 q in 248.6s (192 q this session), judge calls 5, peak GiB [14.28, 14.26]
+3743.3s 354 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3755.1s 355 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3775.1s 356 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3780.2s 357 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3787.9s 358 [variant_runner] out of GPU memory in the judge (7 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 568.00 MiB.
+3788.1s 359 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3795.7s 360 [variant_runner] out of GPU memory in the judge (7 prompts) -> split: CUDA out of memory. Tried to allocate 568.00 MiB.
+3795.9s 361 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3805.7s 362 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3817.3s 363 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3819.1s 364 [variant_runner] out of GPU memory in the judge (7 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 804.00 MiB.
+3819.3s 365 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3821.1s 366 [variant_runner] out of GPU memory in the judge (7 prompts) -> split: CUDA out of memory. Tried to allocate 804.00 MiB.
+3821.2s 367 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3833.8s 368 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3848.2s 369 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3848.9s 370 [variant_runner] out of GPU memory in the judge (7 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 1.08 GiB.
+3849.0s 371 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3849.7s 372 [variant_runner] out of GPU memory in the judge (7 prompts) -> split: CUDA out of memory. Tried to allocate 1.08 GiB.
+3849.8s 373 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3865.4s 374 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3876.5s 375 [variant_runner] out of GPU memory in the judge (3 prompts) -> split: CUDA out of memory. Tried to allocate 474.00 MiB.
+3876.6s 376 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3886.3s 377 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3893.6s 378 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3894.7s 379 [variant_runner] out of GPU memory in the reasoner (7 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 972.00 MiB.
+3894.9s 380 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3896.0s 381 [variant_runner] out of GPU memory in the reasoner (7 prompts) -> split: CUDA out of memory. Tried to allocate 972.00 MiB.
+3896.2s 382 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3915.2s 383 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3952.0s 384 [variant_runner] batch 25: 8 q in 208.7s (200 q this session), judge calls 5, peak GiB [14.3, 13.31]
+3952.1s 385 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3962.8s 386 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3976.2s 387 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+3982.2s 388 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+3996.7s 389 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4016.3s 390 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4024.6s 391 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 560.00 MiB.
+4024.9s 392 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4033.2s 393 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 560.00 MiB.
+4033.4s 394 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4044.7s 395 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4057.3s 396 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4103.7s 397 [variant_runner] batch 26: 8 q in 151.7s (208 q this session), judge calls 5, peak GiB [14.33, 13.79]
+4103.8s 398 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4114.9s 399 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4130.6s 400 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4138.1s 401 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4153.0s 402 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4163.9s 403 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4176.5s 404 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4193.4s 405 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4218.0s 406 [variant_runner] batch 27: 8 q in 114.3s (216 q this session), judge calls 5, peak GiB [13.63, 12.73]
+4218.0s 407 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4229.3s 408 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4245.2s 409 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4251.0s 410 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4267.4s 411 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4273.7s 412 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4291.8s 413 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4300.8s 414 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 534.00 MiB.
+4301.2s 415 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4310.2s 416 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 534.00 MiB.
+4310.3s 417 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4323.7s 418 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4333.2s 419 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4363.7s 420 [variant_runner] batch 28: 8 q in 145.7s (224 q this session), judge calls 5, peak GiB [14.29, 13.65]
+4363.7s 421 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4374.3s 422 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4386.0s 423 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4391.6s 424 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4407.1s 425 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4414.3s 426 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4431.2s 427 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4439.3s 428 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4456.3s 429 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4484.2s 430 [variant_runner] batch 29: 8 q in 120.5s (232 q this session), judge calls 5, peak GiB [13.93, 13.04]
+4484.2s 431 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4494.7s 432 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4509.3s 433 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4513.5s 434 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4530.9s 435 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4539.1s 436 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4555.7s 437 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4564.1s 438 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4582.6s 439 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4608.9s 440 [variant_runner] batch 30: 8 q in 124.7s (240 q this session), judge calls 5, peak GiB [14.19, 13.25]
+4608.9s 441 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4619.3s 442 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4639.7s 443 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4647.3s 444 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4656.2s 445 [variant_runner] out of GPU memory in the judge (7 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 516.00 MiB.
+4656.5s 446 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4665.5s 447 [variant_runner] out of GPU memory in the judge (7 prompts) -> split: CUDA out of memory. Tried to allocate 516.00 MiB.
+4665.6s 448 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4678.0s 449 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4688.1s 450 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4691.1s 451 [variant_runner] out of GPU memory in the judge (7 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 762.00 MiB.
+4691.2s 452 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4694.2s 453 [variant_runner] out of GPU memory in the judge (7 prompts) -> split: CUDA out of memory. Tried to allocate 762.00 MiB.
+4694.3s 454 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4711.9s 455 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4723.9s 456 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4733.2s 457 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4734.6s 458 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 862.00 MiB.
+4734.8s 459 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4736.1s 460 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 862.00 MiB.
+4736.3s 461 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4753.0s 462 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4764.8s 463 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4769.5s 464 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 764.00 MiB.
+4769.7s 465 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4774.4s 466 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> split: CUDA out of memory. Tried to allocate 764.00 MiB.
+4774.6s 467 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4801.7s 468 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4819.2s 469 [variant_runner] batch 31: 8 q in 210.3s (248 q this session), judge calls 5, peak GiB [14.28, 13.06]
+4819.2s 470 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4829.4s 471 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4842.6s 472 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4851.4s 473 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4865.5s 474 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4877.0s 475 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4888.1s 476 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4902.8s 477 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4923.9s 478 [variant_runner] batch 32: 8 q in 104.7s (256 q this session), judge calls 5, peak GiB [13.04, 12.29]
+4923.9s 479 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4932.9s 480 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4945.9s 481 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4954.9s 482 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4964.5s 483 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+4972.5s 484 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4979.7s 485 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+4988.4s 486 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5002.1s 487 [variant_runner] batch 33: 8 q in 78.2s (264 q this session), judge calls 5, peak GiB [12.77, 11.36]
+5002.1s 488 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5012.8s 489 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5026.0s 490 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5042.6s 491 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5050.8s 492 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5060.2s 493 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5067.7s 494 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5077.9s 495 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5089.5s 496 [variant_runner] batch 34: 8 q in 87.4s (272 q this session), judge calls 5, peak GiB [13.85, 13.61]
+5089.5s 497 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5099.7s 498 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5111.4s 499 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5122.8s 500 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5130.6s 501 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5140.9s 502 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5153.8s 503 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5168.1s 504 [variant_runner] batch 35: 8 q in 78.6s (280 q this session), judge calls 5, peak GiB [12.71, 11.98]
+5168.1s 505 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5177.4s 506 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5190.4s 507 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5194.4s 508 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5211.4s 509 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5218.6s 510 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5234.6s 511 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5244.9s 512 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 494.00 MiB.
+5245.2s 513 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5255.3s 514 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 494.00 MiB.
+5255.5s 515 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5268.4s 516 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5278.8s 517 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5305.1s 518 [variant_runner] batch 36: 8 q in 136.9s (288 q this session), judge calls 5, peak GiB [14.32, 13.43]
+5305.1s 519 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5315.8s 520 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5331.0s 521 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5335.8s 522 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5352.1s 523 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5361.5s 524 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5378.1s 525 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5399.5s 526 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5425.3s 527 [variant_runner] batch 37: 8 q in 120.2s (296 q this session), judge calls 5, peak GiB [14.03, 13.12]
+5425.3s 528 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5435.8s 529 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5453.2s 530 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5459.1s 531 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5476.0s 532 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5483.8s 533 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5501.2s 534 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5509.9s 535 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5527.9s 536 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5564.8s 537 [variant_runner] batch 38: 8 q in 139.5s (304 q this session), judge calls 5, peak GiB [13.63, 12.79]
+5564.8s 538 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5574.3s 539 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5587.8s 540 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5592.5s 541 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5606.3s 542 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5613.7s 543 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5630.9s 544 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5636.7s 545 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5652.7s 546 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5675.4s 547 [variant_runner] batch 39: 8 q in 110.6s (312 q this session), judge calls 5, peak GiB [13.94, 12.83]
+5675.4s 548 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5684.8s 549 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5699.0s 550 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5704.9s 551 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5721.6s 552 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5725.8s 553 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5734.7s 554 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 538.00 MiB.
+5735.0s 555 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5743.9s 556 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 538.00 MiB.
+5744.0s 557 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5757.5s 558 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5761.9s 559 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5773.8s 560 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5790.7s 561 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5816.0s 562 [variant_runner] batch 40: 8 q in 140.6s (320 q this session), judge calls 5, peak GiB [14.32, 12.92]
+5816.1s 563 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5824.7s 564 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5837.1s 565 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5849.5s 566 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5864.7s 567 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5871.3s 568 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5887.8s 569 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5908.2s 570 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5936.3s 571 [variant_runner] batch 41: 8 q in 120.2s (328 q this session), judge calls 5, peak GiB [14.08, 13.12]
+5936.3s 572 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5945.8s 573 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5961.1s 574 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5965.8s 575 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5984.1s 576 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+5990.5s 577 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+5998.8s 578 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 556.00 MiB.
+5999.1s 579 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6007.3s 580 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 556.00 MiB.
+6007.5s 581 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6019.1s 582 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6031.3s 583 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6036.6s 584 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 676.00 MiB.
+6036.8s 585 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6042.1s 586 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 676.00 MiB.
+6042.3s 587 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6055.7s 588 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6070.1s 589 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6091.4s 590 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 600.00 MiB.
+6091.8s 591 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6113.1s 592 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> split: CUDA out of memory. Tried to allocate 600.00 MiB.
+6113.4s 593 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6131.5s 594 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6153.0s 595 [variant_runner] batch 42: 8 q in 216.8s (336 q this session), judge calls 5, peak GiB [14.29, 14.18]
+6153.1s 596 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6162.8s 597 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6175.5s 598 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6185.4s 599 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6196.4s 600 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6210.1s 601 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6227.1s 602 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6257.7s 603 [variant_runner] batch 43: 8 q in 104.6s (344 q this session), judge calls 5, peak GiB [13.8, 12.88]
+6257.7s 604 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6267.1s 605 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6278.6s 606 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6283.4s 607 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6296.7s 608 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6306.3s 609 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6320.9s 610 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6336.7s 611 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6365.0s 612 [variant_runner] batch 44: 8 q in 107.3s (352 q this session), judge calls 5, peak GiB [13.46, 12.65]
+6365.0s 613 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6373.8s 614 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6384.5s 615 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6393.4s 616 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6404.3s 617 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6418.7s 618 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6436.7s 619 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6463.3s 620 [variant_runner] batch 45: 8 q in 98.3s (360 q this session), judge calls 5, peak GiB [13.85, 12.92]
+6463.3s 621 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6472.5s 622 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6483.1s 623 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6490.7s 624 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6501.9s 625 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6508.2s 626 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6520.6s 627 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6528.7s 628 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6539.8s 629 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6560.5s 630 [variant_runner] batch 46: 8 q in 97.2s (368 q this session), judge calls 5, peak GiB [12.77, 12.02]
+6560.5s 631 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6568.7s 632 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6582.5s 633 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6590.4s 634 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6604.5s 635 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6616.2s 636 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6625.3s 637 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6636.9s 638 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6651.8s 639 [variant_runner] batch 47: 8 q in 91.3s (376 q this session), judge calls 5, peak GiB [13.12, 11.81]
+6651.8s 640 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6661.7s 641 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6675.5s 642 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6683.1s 643 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6697.6s 644 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6705.1s 645 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6721.9s 646 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6731.6s 647 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 504.00 MiB.
+6731.9s 648 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6741.5s 649 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 504.00 MiB.
+6741.6s 650 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6753.9s 651 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6765.1s 652 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6809.2s 653 [variant_runner] batch 48: 8 q in 157.4s (384 q this session), judge calls 5, peak GiB [14.27, 13.49]
+6809.2s 654 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6818.0s 655 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6832.2s 656 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6839.0s 657 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6854.4s 658 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6873.6s 659 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6883.7s 660 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6905.7s 661 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6935.3s 662 [variant_runner] batch 49: 8 q in 126.1s (392 q this session), judge calls 5, peak GiB [14.28, 13.32]
+6935.3s 663 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6943.4s 664 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6955.6s 665 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6961.0s 666 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+6976.9s 667 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+6984.9s 668 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7003.0s 669 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7012.1s 670 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 516.00 MiB.
+7012.4s 671 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7021.8s 672 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 516.00 MiB.
+7022.0s 673 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7034.5s 674 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7044.6s 675 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7078.8s 676 [variant_runner] batch 50: 8 q in 143.4s (400 q this session), judge calls 5, peak GiB [14.29, 13.56]
+7078.8s 677 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7088.8s 678 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7100.9s 679 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7117.7s 680 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7126.3s 681 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7143.3s 682 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7151.7s 683 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 558.00 MiB.
+7152.0s 684 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7160.4s 685 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 558.00 MiB.
+7160.6s 686 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7172.0s 687 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7184.8s 688 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7222.9s 689 [variant_runner] batch 51: 8 q in 144.1s (408 q this session), judge calls 5, peak GiB [14.31, 13.77]
+7222.9s 690 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7230.2s 691 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7241.4s 692 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7249.8s 693 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7263.9s 694 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7268.0s 695 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7282.5s 696 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7300.5s 697 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7324.7s 698 [variant_runner] batch 52: 8 q in 101.9s (416 q this session), judge calls 5, peak GiB [13.7, 12.79]
+7324.8s 699 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7333.3s 700 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7346.2s 701 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7351.2s 702 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7368.1s 703 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7378.0s 704 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7394.1s 705 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7404.7s 706 [variant_runner] out of GPU memory in the judge (4 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 480.00 MiB.
+7405.0s 707 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7415.5s 708 [variant_runner] out of GPU memory in the judge (4 prompts) -> split: CUDA out of memory. Tried to allocate 480.00 MiB.
+7415.6s 709 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7426.1s 710 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7434.8s 711 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7474.7s 712 [variant_runner] batch 53: 8 q in 150.0s (424 q this session), judge calls 5, peak GiB [14.29, 13.33]
+7474.7s 713 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7482.8s 714 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7494.1s 715 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7503.1s 716 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7512.9s 717 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7519.7s 718 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7530.5s 719 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7543.1s 720 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7559.6s 721 [variant_runner] batch 54: 8 q in 84.9s (432 q this session), judge calls 5, peak GiB [12.78, 12.04]
+7559.7s 722 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7568.1s 723 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7579.4s 724 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7582.9s 725 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7600.7s 726 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7610.4s 727 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7627.9s 728 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7637.3s 729 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 512.00 MiB.
+7637.6s 730 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7646.9s 731 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 512.00 MiB.
+7647.0s 732 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7658.0s 733 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7668.1s 734 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7706.9s 735 [variant_runner] batch 55: 8 q in 147.2s (440 q this session), judge calls 5, peak GiB [14.26, 13.58]
+7706.9s 736 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7715.3s 737 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7727.0s 738 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7737.7s 739 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7747.4s 740 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7756.3s 741 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7764.8s 742 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7775.1s 743 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7794.0s 744 [variant_runner] batch 56: 8 q in 87.1s (448 q this session), judge calls 5, peak GiB [12.74, 11.7]
+7794.0s 745 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7801.9s 746 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7815.9s 747 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7826.8s 748 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7838.4s 749 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7846.3s 750 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7856.9s 751 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7869.5s 752 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7899.4s 753 [variant_runner] batch 57: 8 q in 105.4s (456 q this session), judge calls 5, peak GiB [13.24, 12.12]
+7899.4s 754 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7908.9s 755 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7921.0s 756 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7926.5s 757 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7943.9s 758 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+7951.8s 759 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7967.0s 760 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+7986.3s 761 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8011.6s 762 [variant_runner] batch 58: 8 q in 112.2s (464 q this session), judge calls 5, peak GiB [13.59, 12.71]
+8011.6s 763 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8019.9s 764 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8032.2s 765 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8040.3s 766 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8050.9s 767 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8062.1s 768 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8069.2s 769 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8077.5s 770 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8088.4s 771 [variant_runner] batch 59: 8 q in 76.8s (472 q this session), judge calls 5, peak GiB [12.6, 11.45]
+8088.4s 772 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8096.2s 773 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8108.1s 774 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8114.6s 775 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8126.5s 776 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8130.4s 777 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8143.7s 778 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8159.2s 779 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8180.9s 780 [variant_runner] batch 60: 8 q in 92.5s (480 q this session), judge calls 5, peak GiB [13.36, 12.52]
+8180.9s 781 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8188.7s 782 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8201.7s 783 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8213.2s 784 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8228.6s 785 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8235.8s 786 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8250.5s 787 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8259.3s 788 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8271.7s 789 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8290.0s 790 [variant_runner] batch 61: 8 q in 109.1s (488 q this session), judge calls 5, peak GiB [13.22, 12.4]
+8290.1s 791 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8298.5s 792 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8311.0s 793 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8320.7s 794 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8331.1s 795 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8346.9s 796 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8366.5s 797 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8397.6s 798 [variant_runner] batch 62: 8 q in 107.5s (496 q this session), judge calls 5, peak GiB [14.05, 13.1]
+8397.6s 799 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8405.7s 800 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8418.1s 801 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8422.7s 802 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8441.1s 803 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8448.6s 804 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8458.3s 805 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 494.00 MiB.
+8458.7s 806 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8468.5s 807 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 494.00 MiB.
+8468.6s 808 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8480.5s 809 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8490.8s 810 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8499.5s 811 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8507.9s 812 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 552.00 MiB.
+8508.1s 813 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8516.8s 814 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 552.00 MiB.
+8516.9s 815 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8532.9s 816 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8542.8s 817 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8587.2s 818 [variant_runner] batch 63: 8 q in 189.6s (504 q this session), judge calls 5, peak GiB [14.32, 13.82]
+8587.3s 819 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8596.4s 820 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8609.1s 821 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8618.2s 822 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8634.2s 823 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8643.1s 824 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8658.3s 825 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8677.5s 826 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8704.7s 827 [variant_runner] batch 64: 8 q in 117.4s (512 q this session), judge calls 5, peak GiB [13.92, 13.02]
+8704.7s 828 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8713.3s 829 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8726.5s 830 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8732.4s 831 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8750.5s 832 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8766.6s 833 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8775.7s 834 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8787.7s 835 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8803.3s 836 [variant_runner] batch 65: 8 q in 98.6s (520 q this session), judge calls 5, peak GiB [13.82, 11.9]
+8803.3s 837 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8810.9s 838 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8822.7s 839 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8837.7s 840 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8839.8s 841 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8845.4s 842 [variant_runner] batch 66: 8 q in 42.1s (528 q this session), judge calls 3, peak GiB [12.84, 11.76]
+8845.4s 843 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8854.3s 844 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8868.4s 845 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8873.5s 846 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8892.9s 847 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8896.8s 848 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8906.8s 849 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 492.00 MiB.
+8907.1s 850 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8917.2s 851 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 492.00 MiB.
+8917.4s 852 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8927.5s 853 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8939.5s 854 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+8948.2s 855 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8956.1s 856 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 572.00 MiB.
+8956.4s 857 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8964.6s 858 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 572.00 MiB.
+8964.8s 859 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8981.2s 860 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+8991.2s 861 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9023.8s 862 [variant_runner] batch 67: 8 q in 178.4s (536 q this session), judge calls 5, peak GiB [14.36, 14.02]
+9023.8s 863 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9031.3s 864 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9045.3s 865 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9055.6s 866 [variant_runner] out of GPU memory in the judge (8 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 492.00 MiB.
+9055.9s 867 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9066.3s 868 [variant_runner] out of GPU memory in the judge (8 prompts) -> split: CUDA out of memory. Tried to allocate 492.00 MiB.
+9066.5s 869 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9078.1s 870 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9087.9s 871 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9095.6s 872 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9104.5s 873 [variant_runner] out of GPU memory in the judge (7 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 504.00 MiB.
+9104.7s 874 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9113.7s 875 [variant_runner] out of GPU memory in the judge (7 prompts) -> split: CUDA out of memory. Tried to allocate 504.00 MiB.
+9113.9s 876 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9124.6s 877 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9134.3s 878 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9142.0s 879 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9151.8s 880 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 490.00 MiB.
+9152.0s 881 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9162.2s 882 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 490.00 MiB.
+9162.3s 883 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9173.1s 884 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9183.0s 885 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9210.5s 886 [variant_runner] batch 68: 8 q in 186.7s (544 q this session), judge calls 5, peak GiB [14.35, 13.4]
+9210.5s 887 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9218.3s 888 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9231.9s 889 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9237.8s 890 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9251.7s 891 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9259.5s 892 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9273.3s 893 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9289.7s 894 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9314.8s 895 [variant_runner] batch 69: 8 q in 104.3s (552 q this session), judge calls 5, peak GiB [13.54, 12.69]
+9314.8s 896 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9321.7s 897 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9331.6s 898 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9336.0s 899 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9348.7s 900 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9354.7s 901 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9368.0s 902 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9374.2s 903 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9387.0s 904 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9404.9s 905 [variant_runner] batch 70: 8 q in 90.1s (560 q this session), judge calls 5, peak GiB [12.74, 12.02]
+9405.0s 906 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9413.0s 907 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9425.0s 908 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9432.8s 909 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9444.6s 910 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9449.6s 911 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9462.3s 912 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9477.6s 913 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9501.2s 914 [variant_runner] batch 71: 8 q in 96.2s (568 q this session), judge calls 5, peak GiB [13.25, 12.43]
+9501.2s 915 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9508.8s 916 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9520.3s 917 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9529.2s 918 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9540.5s 919 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9553.5s 920 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9564.7s 921 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9575.2s 922 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9589.3s 923 [variant_runner] batch 72: 8 q in 88.1s (576 q this session), judge calls 5, peak GiB [12.87, 11.5]
+9589.3s 924 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9596.8s 925 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9608.9s 926 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9613.7s 927 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9630.2s 928 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9638.9s 929 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 556.00 MiB.
+9639.2s 930 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9647.7s 931 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 556.00 MiB.
+9647.9s 932 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9660.0s 933 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9669.0s 934 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9676.4s 935 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9683.5s 936 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 590.00 MiB.
+9683.8s 937 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9691.0s 938 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 590.00 MiB.
+9691.2s 939 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9706.9s 940 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9715.6s 941 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9759.3s 942 [variant_runner] batch 73: 8 q in 170.0s (584 q this session), judge calls 5, peak GiB [14.3, 14.08]
+9759.3s 943 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9766.7s 944 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9778.9s 945 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9791.1s 946 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9798.2s 947 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9807.1s 948 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9813.6s 949 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9821.5s 950 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9830.3s 951 [variant_runner] batch 74: 8 q in 71.0s (592 q this session), judge calls 5, peak GiB [12.53, 12.25]
+9830.3s 952 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9837.7s 953 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9851.1s 954 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9857.7s 955 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9873.5s 956 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9878.8s 957 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9894.3s 958 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9913.3s 959 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9939.1s 960 [variant_runner] batch 75: 8 q in 108.7s (600 q this session), judge calls 5, peak GiB [14.05, 13.1]
+9939.1s 961 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9946.7s 962 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9958.9s 963 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+9967.0s 964 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+9983.4s 965 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10001.4s 966 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10010.4s 967 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 538.00 MiB.
+10010.8s 968 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10019.7s 969 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 538.00 MiB.
+10019.8s 970 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10030.8s 971 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10041.8s 972 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10074.3s 973 [variant_runner] batch 76: 8 q in 135.2s (608 q this session), judge calls 5, peak GiB [14.32, 13.73]
+10074.3s 974 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10081.0s 975 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10092.1s 976 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10100.2s 977 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10113.2s 978 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10126.9s 979 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10135.6s 980 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10146.6s 981 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10161.9s 982 [variant_runner] batch 77: 8 q in 87.6s (616 q this session), judge calls 5, peak GiB [12.99, 11.85]
+10162.0s 983 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10169.8s 984 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10182.4s 985 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10188.8s 986 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10204.1s 987 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10211.0s 988 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10224.7s 989 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10241.7s 990 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10268.7s 991 [variant_runner] batch 78: 8 q in 106.7s (624 q this session), judge calls 5, peak GiB [13.76, 12.88]
+10268.7s 992 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10276.8s 993 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10290.4s 994 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10295.2s 995 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10314.5s 996 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10322.8s 997 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10341.2s 998 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10350.5s 999 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 528.00 MiB.
+10350.8s 1000 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10360.1s 1001 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 528.00 MiB.
+10360.3s 1002 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10374.5s 1003 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10385.0s 1004 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10414.3s 1005 [variant_runner] batch 79: 8 q in 145.7s (632 q this session), judge calls 5, peak GiB [14.31, 13.61]
+10414.3s 1006 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10422.2s 1007 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10434.7s 1008 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10442.4s 1009 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10456.8s 1010 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10474.4s 1011 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10484.0s 1012 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10500.5s 1013 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10535.6s 1014 [variant_runner] batch 80: 8 q in 121.3s (640 q this session), judge calls 5, peak GiB [13.9, 12.82]
+10535.6s 1015 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10543.2s 1016 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10557.3s 1017 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10560.7s 1018 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10578.1s 1019 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10587.6s 1020 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10602.5s 1021 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10620.8s 1022 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10647.4s 1023 [variant_runner] batch 81: 8 q in 111.7s (648 q this session), judge calls 5, peak GiB [14.12, 13.11]
+10647.4s 1024 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10655.5s 1025 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10663.9s 1026 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10675.8s 1027 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10682.3s 1028 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10690.3s 1029 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10699.4s 1030 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10709.1s 1031 [variant_runner] batch 82: 8 q in 61.7s (656 q this session), judge calls 5, peak GiB [12.36, 11.39]
+10709.1s 1032 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10716.6s 1033 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10727.7s 1034 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10733.1s 1035 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10748.1s 1036 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10758.9s 1037 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10768.6s 1038 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10781.0s 1039 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10797.7s 1040 [variant_runner] batch 83: 8 q in 88.6s (664 q this session), judge calls 5, peak GiB [13.5, 12.15]
+10797.7s 1041 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10805.4s 1042 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10817.2s 1043 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10822.6s 1044 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10835.9s 1045 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10841.6s 1046 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10854.2s 1047 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10871.1s 1048 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10907.6s 1049 [variant_runner] batch 84: 8 q in 109.9s (672 q this session), judge calls 5, peak GiB [13.94, 13.0]
+10907.6s 1050 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10916.1s 1051 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10927.3s 1052 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10938.0s 1053 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10946.5s 1054 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10953.0s 1055 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10962.1s 1056 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10971.7s 1057 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+10985.5s 1058 [variant_runner] batch 85: 8 q in 77.9s (680 q this session), judge calls 5, peak GiB [12.45, 11.47]
+10985.5s 1059 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+10993.7s 1060 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11006.5s 1061 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11012.9s 1062 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11026.6s 1063 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11046.3s 1064 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11053.2s 1065 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11062.8s 1066 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 498.00 MiB.
+11063.1s 1067 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11073.0s 1068 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 498.00 MiB.
+11073.1s 1069 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11087.5s 1070 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11097.4s 1071 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11125.7s 1072 [variant_runner] batch 86: 8 q in 140.2s (688 q this session), judge calls 5, peak GiB [14.29, 13.44]
+11125.7s 1073 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11133.3s 1074 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11145.2s 1075 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11155.0s 1076 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11164.3s 1077 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11175.6s 1078 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11189.5s 1079 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11207.8s 1080 [variant_runner] batch 87: 8 q in 82.0s (696 q this session), judge calls 5, peak GiB [12.99, 12.22]
+11207.8s 1081 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11215.8s 1082 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11228.4s 1083 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11236.0s 1084 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11248.1s 1085 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11265.7s 1086 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11276.2s 1087 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 482.00 MiB.
+11276.5s 1088 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11286.8s 1089 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 482.00 MiB.
+11286.9s 1090 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11299.8s 1091 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11309.4s 1092 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11341.3s 1093 [variant_runner] batch 88: 8 q in 133.5s (704 q this session), judge calls 5, peak GiB [14.3, 13.35]
+11341.3s 1094 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11349.4s 1095 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11360.5s 1096 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11372.3s 1097 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11382.3s 1098 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11394.5s 1099 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11410.4s 1100 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11430.8s 1101 [variant_runner] batch 89: 8 q in 89.5s (712 q this session), judge calls 5, peak GiB [13.51, 12.65]
+11430.8s 1102 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11439.2s 1103 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11452.0s 1104 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11461.6s 1105 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11470.5s 1106 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11481.6s 1107 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11493.5s 1108 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11515.2s 1109 [variant_runner] batch 90: 8 q in 84.4s (720 q this session), judge calls 5, peak GiB [13.03, 12.15]
+11515.2s 1110 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11523.2s 1111 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11535.6s 1112 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11543.7s 1113 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11555.4s 1114 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11562.8s 1115 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11574.0s 1116 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11587.7s 1117 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11609.9s 1118 [variant_runner] batch 91: 8 q in 94.7s (728 q this session), judge calls 5, peak GiB [13.35, 12.56]
+11609.9s 1119 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11617.0s 1120 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11628.9s 1121 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11636.0s 1122 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11652.3s 1123 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11659.2s 1124 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11674.4s 1125 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11693.6s 1126 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11718.4s 1127 [variant_runner] batch 92: 8 q in 108.5s (736 q this session), judge calls 5, peak GiB [14.18, 13.25]
+11718.4s 1128 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11726.4s 1129 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11738.1s 1130 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11745.3s 1131 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11755.3s 1132 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11760.5s 1133 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11770.9s 1134 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11782.7s 1135 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11800.8s 1136 [variant_runner] batch 93: 8 q in 82.4s (744 q this session), judge calls 5, peak GiB [12.84, 12.11]
+11800.8s 1137 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11808.8s 1138 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11822.2s 1139 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11825.0s 1140 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11843.0s 1141 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11853.9s 1142 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11863.6s 1143 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 482.00 MiB.
+11863.9s 1144 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11873.6s 1145 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 482.00 MiB.
+11873.7s 1146 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11885.5s 1147 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11893.9s 1148 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11905.0s 1149 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11920.3s 1150 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11941.1s 1151 [variant_runner] batch 94: 8 q in 140.3s (752 q this session), judge calls 5, peak GiB [14.29, 13.5]
+11941.1s 1152 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11949.1s 1153 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11961.9s 1154 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11968.4s 1155 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+11987.1s 1156 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+11998.1s 1157 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12009.3s 1158 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12017.8s 1159 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12028.0s 1160 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12043.8s 1161 [variant_runner] batch 95: 8 q in 102.7s (760 q this session), judge calls 5, peak GiB [14.23, 11.96]
+12043.8s 1162 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12051.8s 1163 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12062.2s 1164 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12070.6s 1165 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12081.1s 1166 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12091.0s 1167 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12099.9s 1168 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12110.1s 1169 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12124.7s 1170 [variant_runner] batch 96: 8 q in 80.8s (768 q this session), judge calls 5, peak GiB [12.72, 11.81]
+12124.7s 1171 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12134.0s 1172 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12147.0s 1173 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12156.0s 1174 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12170.1s 1175 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12176.2s 1176 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12191.4s 1177 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12209.5s 1178 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12236.1s 1179 [variant_runner] batch 97: 8 q in 111.4s (776 q this session), judge calls 5, peak GiB [13.84, 12.94]
+12236.1s 1180 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12243.9s 1181 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12256.9s 1182 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12261.8s 1183 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12276.0s 1184 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12293.5s 1185 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12302.8s 1186 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 522.00 MiB.
+12303.1s 1187 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12313.1s 1188 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 522.00 MiB.
+12313.2s 1189 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12326.1s 1190 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12338.2s 1191 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12369.5s 1192 [variant_runner] batch 98: 8 q in 133.3s (784 q this session), judge calls 5, peak GiB [14.33, 13.58]
+12369.5s 1193 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12377.0s 1194 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12389.8s 1195 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12397.4s 1196 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12409.7s 1197 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12416.7s 1198 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12432.6s 1199 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12451.8s 1200 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12481.4s 1201 [variant_runner] batch 99: 8 q in 112.0s (792 q this session), judge calls 5, peak GiB [14.28, 13.28]
+12481.4s 1202 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12489.1s 1203 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12500.1s 1204 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12505.3s 1205 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12521.0s 1206 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12528.8s 1207 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12537.0s 1208 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 534.00 MiB.
+12537.4s 1209 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12545.6s 1210 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 534.00 MiB.
+12545.8s 1211 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12557.8s 1212 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12567.9s 1213 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12572.2s 1214 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 698.00 MiB.
+12572.3s 1215 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12576.5s 1216 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 698.00 MiB.
+12576.7s 1217 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12591.1s 1218 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12603.4s 1219 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12623.1s 1220 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 616.00 MiB.
+12623.5s 1221 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12642.5s 1222 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> split: CUDA out of memory. Tried to allocate 616.00 MiB.
+12642.8s 1223 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12663.5s 1224 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12682.0s 1225 [variant_runner] batch 100: 8 q in 200.6s (800 q this session), judge calls 5, peak GiB [14.29, 14.28]
+12682.0s 1226 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12689.2s 1227 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12703.6s 1228 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12713.0s 1229 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12731.0s 1230 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12739.9s 1231 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12747.8s 1232 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 542.00 MiB.
+12748.0s 1233 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12756.0s 1234 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 542.00 MiB.
+12756.2s 1235 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12768.6s 1236 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12777.6s 1237 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12777.6s 1238 [variant_runner] out of GPU memory in the reasoner (1 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 374.00 MiB.
+12777.8s 1239 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12786.0s 1240 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12802.0s 1241 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12835.8s 1242 [variant_runner] batch 101: 8 q in 153.7s (808 q this session), judge calls 5, peak GiB [14.29, 13.05]
+12835.8s 1243 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12843.3s 1244 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12856.4s 1245 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12863.5s 1246 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12878.8s 1247 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12887.5s 1248 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 496.00 MiB.
+12887.8s 1249 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12896.6s 1250 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 496.00 MiB.
+12896.7s 1251 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12907.9s 1252 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12920.4s 1253 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12926.4s 1254 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 634.00 MiB.
+12926.6s 1255 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12932.8s 1256 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 634.00 MiB.
+12932.9s 1257 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12945.3s 1258 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+12960.0s 1259 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+12980.7s 1260 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 558.00 MiB.
+12981.1s 1261 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13001.3s 1262 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> split: CUDA out of memory. Tried to allocate 558.00 MiB.
+13001.6s 1263 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13021.5s 1264 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13041.0s 1265 [variant_runner] batch 102: 8 q in 205.2s (816 q this session), judge calls 5, peak GiB [14.27, 14.21]
+13041.0s 1266 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13049.1s 1267 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13061.8s 1268 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13067.4s 1269 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13083.5s 1270 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13089.7s 1271 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13108.9s 1272 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13128.3s 1273 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13158.5s 1274 [variant_runner] batch 103: 8 q in 117.5s (824 q this session), judge calls 5, peak GiB [14.23, 13.24]
+13158.5s 1275 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13166.4s 1276 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13178.8s 1277 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13190.2s 1278 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13197.7s 1279 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13203.7s 1280 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13211.2s 1281 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13219.6s 1282 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13229.6s 1283 [variant_runner] batch 104: 8 q in 71.0s (832 q this session), judge calls 5, peak GiB [13.06, 11.47]
+13229.6s 1284 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13237.8s 1285 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13249.7s 1286 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13254.5s 1287 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13268.5s 1288 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13278.2s 1289 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13287.4s 1290 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13297.4s 1291 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13311.3s 1292 [variant_runner] batch 105: 8 q in 81.7s (840 q this session), judge calls 5, peak GiB [13.45, 11.63]
+13311.3s 1293 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13318.9s 1294 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13331.0s 1295 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13340.0s 1296 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13351.3s 1297 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13365.9s 1298 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13374.9s 1299 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 504.00 MiB.
+13375.2s 1300 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13384.4s 1301 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 504.00 MiB.
+13384.5s 1302 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13397.5s 1303 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13405.7s 1304 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13429.8s 1305 [variant_runner] batch 106: 8 q in 118.4s (848 q this session), judge calls 5, peak GiB [14.28, 13.45]
+13429.8s 1306 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13437.4s 1307 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13448.8s 1308 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13454.8s 1309 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13469.6s 1310 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13473.7s 1311 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13491.3s 1312 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13497.4s 1313 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13516.3s 1314 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13542.8s 1315 [variant_runner] batch 107: 8 q in 113.0s (856 q this session), judge calls 5, peak GiB [14.25, 13.24]
+13542.8s 1316 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13551.3s 1317 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13564.0s 1318 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13572.7s 1319 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13584.0s 1320 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13590.8s 1321 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13601.5s 1322 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13610.3s 1323 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13620.1s 1324 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13630.4s 1325 [variant_runner] batch 108: 8 q in 87.5s (864 q this session), judge calls 5, peak GiB [12.89, 11.98]
+13630.4s 1326 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13638.2s 1327 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13653.3s 1328 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13660.2s 1329 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13673.9s 1330 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13693.0s 1331 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13700.8s 1332 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 582.00 MiB.
+13701.1s 1333 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13708.9s 1334 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 582.00 MiB.
+13709.1s 1335 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13724.2s 1336 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13735.3s 1337 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13768.6s 1338 [variant_runner] batch 109: 8 q in 138.2s (872 q this session), judge calls 5, peak GiB [14.26, 14.0]
+13768.6s 1339 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13776.1s 1340 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13787.1s 1341 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13793.2s 1342 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13804.8s 1343 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13820.4s 1344 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13829.4s 1345 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 514.00 MiB.
+13829.8s 1346 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13838.8s 1347 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 514.00 MiB.
+13838.9s 1348 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13849.9s 1349 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13860.1s 1350 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13902.9s 1351 [variant_runner] batch 110: 8 q in 134.2s (880 q this session), judge calls 5, peak GiB [14.28, 13.49]
+13902.9s 1352 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13910.5s 1353 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13921.3s 1354 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13929.0s 1355 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13941.8s 1356 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+13948.6s 1357 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13961.9s 1358 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+13978.4s 1359 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14009.7s 1360 [variant_runner] batch 111: 8 q in 106.8s (888 q this session), judge calls 5, peak GiB [13.73, 12.85]
+14009.7s 1361 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14017.4s 1362 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14028.0s 1363 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14038.4s 1364 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14047.2s 1365 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14057.8s 1366 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14072.8s 1367 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14092.4s 1368 [variant_runner] batch 112: 8 q in 82.6s (896 q this session), judge calls 5, peak GiB [13.51, 12.62]
+14092.4s 1369 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14100.9s 1370 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14111.4s 1371 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14120.4s 1372 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14130.3s 1373 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14135.0s 1374 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14146.4s 1375 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14162.6s 1376 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14193.9s 1377 [variant_runner] batch 113: 8 q in 101.5s (904 q this session), judge calls 5, peak GiB [13.48, 12.62]
+14193.9s 1378 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14201.2s 1379 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14211.6s 1380 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14215.5s 1381 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14229.9s 1382 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14237.3s 1383 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14251.7s 1384 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14261.1s 1385 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 516.00 MiB.
+14261.3s 1386 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14271.1s 1387 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 516.00 MiB.
+14271.2s 1388 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14287.5s 1389 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14296.7s 1390 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14340.8s 1391 [variant_runner] batch 114: 8 q in 146.9s (912 q this session), judge calls 5, peak GiB [14.3, 13.56]
+14340.8s 1392 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14348.7s 1393 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14360.4s 1394 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14365.7s 1395 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14378.4s 1396 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14386.5s 1397 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14398.2s 1398 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14413.7s 1399 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14432.4s 1400 [variant_runner] batch 115: 8 q in 91.7s (920 q this session), judge calls 5, peak GiB [13.59, 12.69]
+14432.5s 1401 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14440.7s 1402 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14451.7s 1403 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14458.2s 1404 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14472.5s 1405 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14481.5s 1406 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 500.00 MiB.
+14481.8s 1407 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14490.8s 1408 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 500.00 MiB.
+14490.9s 1409 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14501.9s 1410 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14512.2s 1411 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14518.4s 1412 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 636.00 MiB.
+14518.5s 1413 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14524.7s 1414 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 636.00 MiB.
+14524.9s 1415 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14537.7s 1416 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14548.9s 1417 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14568.1s 1418 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 556.00 MiB.
+14568.4s 1419 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14587.5s 1420 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> split: CUDA out of memory. Tried to allocate 556.00 MiB.
+14587.7s 1421 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14608.0s 1422 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14635.1s 1423 [variant_runner] batch 116: 8 q in 202.6s (928 q this session), judge calls 5, peak GiB [14.29, 14.19]
+14635.2s 1424 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14642.6s 1425 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14653.8s 1426 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14659.6s 1427 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14668.3s 1428 [variant_runner] out of GPU memory in the judge (7 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 490.00 MiB.
+14668.5s 1429 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14677.3s 1430 [variant_runner] out of GPU memory in the judge (7 prompts) -> split: CUDA out of memory. Tried to allocate 490.00 MiB.
+14677.5s 1431 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14687.5s 1432 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14699.2s 1433 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14706.9s 1434 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14715.1s 1435 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 534.00 MiB.
+14715.3s 1436 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14723.5s 1437 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 534.00 MiB.
+14723.7s 1438 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14736.0s 1439 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14744.9s 1440 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14753.1s 1441 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14761.1s 1442 [variant_runner] out of GPU memory in the judge (4 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 556.00 MiB.
+14761.4s 1443 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14769.5s 1444 [variant_runner] out of GPU memory in the judge (4 prompts) -> split: CUDA out of memory. Tried to allocate 556.00 MiB.
+14769.6s 1445 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14781.6s 1446 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14791.6s 1447 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14823.5s 1448 [variant_runner] batch 117: 8 q in 188.4s (936 q this session), judge calls 5, peak GiB [14.33, 13.82]
+14823.5s 1449 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14831.2s 1450 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14843.9s 1451 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14850.4s 1452 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14869.1s 1453 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14880.2s 1454 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14894.1s 1455 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14911.5s 1456 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14935.1s 1457 [variant_runner] batch 118: 8 q in 111.6s (944 q this session), judge calls 5, peak GiB [14.2, 12.72]
+14935.1s 1458 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14943.6s 1459 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14956.3s 1460 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14962.5s 1461 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14977.8s 1462 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+14985.1s 1463 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+14999.8s 1464 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15017.7s 1465 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15047.5s 1466 [variant_runner] batch 119: 8 q in 112.4s (952 q this session), judge calls 5, peak GiB [14.02, 13.1]
+15047.5s 1467 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15055.7s 1468 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15065.9s 1469 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15072.5s 1470 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15086.2s 1471 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15095.9s 1472 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15106.9s 1473 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15120.3s 1474 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15140.3s 1475 [variant_runner] batch 120: 8 q in 92.9s (960 q this session), judge calls 5, peak GiB [13.28, 12.33]
+15140.4s 1476 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15148.1s 1477 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15159.2s 1478 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15167.6s 1479 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15176.1s 1480 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15182.2s 1481 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15191.8s 1482 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15200.1s 1483 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15208.6s 1484 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15219.6s 1485 [variant_runner] batch 121: 8 q in 79.2s (968 q this session), judge calls 5, peak GiB [12.78, 11.48]
+15219.6s 1486 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15228.8s 1487 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15240.4s 1488 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15247.3s 1489 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15262.9s 1490 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15268.7s 1491 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15278.1s 1492 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 492.00 MiB.
+15278.4s 1493 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15287.7s 1494 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 492.00 MiB.
+15287.8s 1495 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15298.6s 1496 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15308.8s 1497 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15315.3s 1498 [variant_runner] out of GPU memory in the judge (5 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 618.00 MiB.
+15315.5s 1499 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15322.1s 1500 [variant_runner] out of GPU memory in the judge (5 prompts) -> split: CUDA out of memory. Tried to allocate 618.00 MiB.
+15322.3s 1501 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15335.0s 1502 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15347.2s 1503 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15387.3s 1504 [variant_runner] batch 122: 8 q in 167.6s (976 q this session), judge calls 5, peak GiB [14.31, 14.21]
+15387.3s 1505 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15395.0s 1506 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15407.3s 1507 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15421.3s 1508 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15428.2s 1509 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15431.8s 1510 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15439.0s 1511 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15446.1s 1512 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15455.1s 1513 [variant_runner] batch 123: 8 q in 67.8s (984 q this session), judge calls 5, peak GiB [13.2, 12.44]
+15455.1s 1514 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15462.5s 1515 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15475.0s 1516 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15479.3s 1517 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15496.4s 1518 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15502.5s 1519 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15511.5s 1520 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 504.00 MiB.
+15511.8s 1521 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15520.8s 1522 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 504.00 MiB.
+15520.9s 1523 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15532.3s 1524 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15542.0s 1525 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15547.4s 1526 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 658.00 MiB.
+15547.5s 1527 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15553.1s 1528 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 658.00 MiB.
+15553.2s 1529 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15567.9s 1530 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15578.8s 1531 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15599.1s 1532 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 580.00 MiB.
+15599.4s 1533 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15618.8s 1534 [variant_runner] out of GPU memory in the reasoner (6 prompts) -> split: CUDA out of memory. Tried to allocate 580.00 MiB.
+15619.1s 1535 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15636.7s 1536 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15652.2s 1537 [variant_runner] batch 124: 8 q in 197.1s (992 q this session), judge calls 5, peak GiB [14.33, 14.28]
+15652.2s 1538 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15660.3s 1539 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15672.0s 1540 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15676.4s 1541 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15692.6s 1542 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15701.5s 1543 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15710.9s 1544 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 490.00 MiB.
+15711.1s 1545 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15720.6s 1546 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 490.00 MiB.
+15720.8s 1547 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15732.0s 1548 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15742.1s 1549 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15748.6s 1550 [variant_runner] out of GPU memory in the judge (6 prompts) -> memory_saving_attention: CUDA out of memory. Tried to allocate 624.00 MiB.
+15748.8s 1551 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15755.2s 1552 [variant_runner] out of GPU memory in the judge (6 prompts) -> split: CUDA out of memory. Tried to allocate 624.00 MiB.
+15755.4s 1553 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15769.5s 1554 Setting `pad_token_id` to `eos_token_id`:128001 for open-end generation.
+15782.1s 1555 Setting `pad_token_id` to `eos_token_id`:128009 for open-end generation.
+15820.9s 1556 [variant_runner] batch 125: 8 q in 168.6s (1000 q this session), judge calls 5, peak GiB [14.34, 14.25]
+15821.6s 1557 Generation complete.
+15826.7s 1558 
+15826.7s 1559 finished 1000/1000 questions in 4.39 h of this session
+15826.8s 1560 $ /tmp/s2g/venv/bin/python evaluate_S2G-RAG.py --experiment_name hotpotqa_s2g_bm25_n1000_t4_k6_noext
+15829.8s 1561 S2G-RAG EM: 43.200
+15829.8s 1562 S2G-RAG F1: 55.872
+15829.8s 1563 Total Data Points: 1000
+15832.7s 1564 {
+15832.7s 1565 "experiment": "hotpotqa_s2g_bm25_n1000_t4_k6_noext",
+15832.7s 1566 "dataset": "hotpotqa",
+15832.7s 1567 "variant": "noext",
+15832.7s 1568 "variant_flags": [
+15832.7s 1569 "--no_extractor"
+15832.7s 1570 ],
+15832.7s 1571 "platform_flags": [
+15832.7s 1572 "--fp16",
+15832.7s 1573 "--t4x2",
+15832.7s 1574 "--max_mem0",
+15832.7s 1575 "6GiB",
+15832.7s 1576 "--max_mem1",
+15832.7s 1577 "12GiB"
+15832.7s 1578 ],
+15832.7s 1579 "n": 1000,
+15832.7s 1580 "EM": 43.2,
+15832.7s 1581 "F1": 55.872,
+15832.7s 1582 "correct_retrieval": 0.66,
+15832.7s 1583 "average_turn": 3.69,
+15832.7s 1584 "paper": null,
+15832.7s 1585 "batch_size": 8,
+15832.7s 1586 "max_turns": 4,
+15832.7s 1587 "top_docs": 6,
+15832.7s 1588 "remove_repeat_docs": true,
+15832.7s 1589 "start_index": 0,
+15832.7s 1590 "gpu": [
+15832.7s 1591 "Tesla T4",
+15832.7s 1592 "Tesla T4"
+15832.7s 1593 ],
+15832.7s 1594 "sessions": 1,
+15832.7s 1595 "models": {
+15832.7s 1596 "reasoner": {
+15832.7s 1597 "class": "LlamaForCausalLM",
+15832.7s 1598 "dtype": "torch.float16",
+15832.7s 1599 "modules_per_device": {
+15832.7s 1600 "0": 10,
+15832.7s 1601 "1": 26
+15832.7s 1602 },
+15832.7s 1603 "has_lora": false
+15832.7s 1604 },
+15832.7s 1605 "judge": {
+15832.7s 1606 "class": "PeftModelForCausalLM",
+15832.7s 1607 "dtype": "torch.float16",
+15832.7s 1608 "device": "cuda:0",
+15832.7s 1609 "has_lora": true
+15832.7s 1610 }
+15832.7s 1611 },
+15832.7s 1612 "versions": {
+15832.7s 1613 "python": "3.12.3",
+15832.7s 1614 "torch": "2.9.1+cu126",
+15832.7s 1615 "transformers": "4.57.6",
+15832.7s 1616 "peft": "0.18.0",
+15832.7s 1617 "accelerate": "1.12.0",
+15832.7s 1618 "gpus": [
+15832.7s 1619 "Tesla T4",
+15832.7s 1620 "Tesla T4"
+15832.7s 1621 ]
+15832.7s 1622 },
+15832.7s 1623 "judge": {
+15832.7s 1624 "judge_outputs": 3695,
+15832.7s 1625 "parse_failures": 4,
+15832.7s 1626 "sufficient_rate": 0.1424,
+15832.7s 1627 "string_booleans": 0,
+15832.7s 1628 "string_false_read_as_true": 0,
+15832.7s 1629 "forced_first_retrievals": 0,
+15832.7s 1630 "mean_gap_items_when_insufficient": 0.999
+15832.7s 1631 },
+15832.7s 1632 "timing": {
+15832.7s 1633 "batches_timed": 125,
+15832.7s 1634 "loop_seconds": 15473.6,
+15832.7s 1635 "sec_per_question": 15.474,
+15832.7s 1636 "peak_gib_per_gpu": [
+15832.7s 1637 14.36,
+15832.7s 1638 14.28
+15832.7s 1639 ]
+15832.7s 1640 },
+15832.7s 1641 "fork_branch": "hossein",
+15832.7s 1642 "fork_commit": "a28a1812949b92a1958e9144c3aa977897d2d016",
+15832.7s 1643 "judge_lora": "authors LoraCheckpoint",
+15832.7s 1644 "finished": "2026-12-18 03:22"
+15832.7s 1645 }
+15833.1s 1646 no reference predictions attached; skipped
+15833.4s 1647 session time 4.40 h
+15833.4s 1648 
+15833.4s 1649 /kaggle/working/results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_noext
+15833.4s 1650 judge_log.jsonl                  1.91 MB
+15833.4s 1651 judge_log.jsonl.gz               0.15 MB
+15833.4s 1652 log.txt                          0.00 MB
+15833.4s 1653 predictions.csv                 73.91 MB
+15833.4s 1654 predictions.csv.gz              10.09 MB
+15833.4s 1655 result.json                      0.00 MB
+15833.4s 1656 run_meta.jsonl                   0.00 MB
+15833.4s 1657 timing.jsonl                     0.03 MB
+15833.4s 1658 
+15833.4s 1659 Commit to your branch, folder results/runs/hotpotqa_s2g_bm25_n1000_t4_k6_noext/ : result.json log.txt timing.jsonl run_meta.jsonl predictions.csv.gz judge_log.jsonl.gz (not the plain predictions.csv / judge_log.jsonl)
+15837.3s 1660 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+15837.3s 1661 cells[i][c] = re.sub('\\\\\|', '|', cell)
+15837.5s 1662 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+15837.5s 1663 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+15838.7s 1664 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+15839.0s 1665 [NbConvertApp] Writing 221403 bytes to __notebook__.ipynb
+15842.2s 1666 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+15843.2s 1667 [NbConvertApp] Writing 594829 bytes to __results__.html
